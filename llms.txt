@@ -1,0 +1,26 @@
+# Z Audio Libraries
+
+> Public index for four standalone pure-Pascal audio codec libraries: Z-MP3, Z-FLAC, Z-Opus and Z-AAC. Zero external dependencies; FPC/Lazarus and Delphi compatible.
+
+Site: https://passbyyou888.github.io/
+Author: 老张 (https://github.com/PassByYou888)
+
+## Project pages
+
+- [Z-MP3 — 纯 Pascal MP3 编解码库](https://passbyyou888.github.io/z-mp3.html): Z-MP3 是纯 Pascal 编写的独立 MP3 编解码库，支持 MPEG-1 Layer III 编码与解码、WAV 读写、ID3 跳过、Xing/LAME 无缝信息和定位，零外部依赖，兼容 FPC/Lazarus 与 Delphi，MIT 许可。
+  - Repository: https://github.com/PassByYou888/Z-MP3
+  - LLM index: https://github.com/PassByYou888/Z-MP3/blob/main/llms.txt
+- [Z-FLAC — 纯 Pascal 原生 FLAC 无损编解码库](https://passbyyou888.github.io/z-flac.html): Z-FLAC 是纯 Pascal 编写的独立原生 FLAC 编解码库，实现 RFC 9639、STREAMINFO/VORBIS_COMMENT、CRC-8/CRC-16、MD5、WAV 与内存 PCM 接口，零外部依赖，兼容 FPC/Lazarus 与 Delphi，MIT 许可。
+  - Repository: https://github.com/PassByYou888/Z-Flac
+  - LLM index: https://github.com/PassByYou888/Z-Flac/blob/main/llms.txt
+- [Z-Opus — 纯 Pascal CELT-only Opus 与 Ogg Opus 库](https://passbyyou888.github.io/z-opus.html): Z-Opus 是纯 Pascal 编写的独立 Opus（CELT-only）与 Ogg Opus 编解码库，支持 RFC 6716 配置 16–31、RFC 7845 .opus 读写、TStream 流接口、丢包补偿与 WAV 辅助，零外部依赖，兼容 FPC 与 Delphi。
+  - Repository: https://github.com/PassByYou888/Z-Opus
+  - LLM index: https://github.com/PassByYou888/Z-Opus/blob/main/llms.txt
+- [Z-AAC — 纯 Pascal AAC-LC 与 ADTS / M4A 编解码库](https://passbyyou888.github.io/z-aac.html): Z-AAC 是纯 Pascal 编写的独立 AAC-LC 编解码库，支持 ISO/IEC 14496-3、ADTS、M4A、WAV、内存/TStream/文件三层接口，零外部依赖，兼容 FPC/Lazarus 与 Delphi，代码 MIT 许可。
+  - Repository: https://github.com/PassByYou888/Z-AAC
+  - LLM index: https://github.com/PassByYou888/Z-AAC/blob/main/llms.txt
+
+## Notes
+
+- Each project is an independent source-copyable library; see the repository README and LICENSE for authoritative details.
+- This site is a discovery index. It does not replace repository documentation, source code, verification notes or license terms.

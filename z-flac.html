@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Z-FLAC — 纯 Pascal 原生 FLAC 无损编解码库（RFC 9639）| Z Audio Libraries</title>
+  <meta name="description" content="Z-FLAC 是纯 Pascal 编写的独立原生 FLAC 编解码库，实现 RFC 9639、STREAMINFO/VORBIS_COMMENT、CRC-8/CRC-16、MD5、WAV 与内存 PCM 接口，零外部依赖，兼容 FPC/Lazarus 与 Delphi，MIT 许可。">
+  <meta name="keywords" content="FLAC, RFC 9639, FLAC 编码器, FLAC 解码器, 无损音频, 无损压缩, STREAMINFO, VORBIS_COMMENT, CRC-8, CRC-16, MD5, LPC, Rice 编码, WAV 转 FLAC, Pascal, Delphi, FPC, Lazarus, MIT">
+  <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
+  <link rel="canonical" href="https://passbyyou888.github.io/z-flac.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:site_name" content="Z Audio Libraries">
+  <meta property="og:title" content="Z-FLAC — 纯 Pascal 原生 FLAC 无损编解码库（RFC 9639）| Z Audio Libraries">
+  <meta property="og:description" content="Z-FLAC 是纯 Pascal 编写的独立原生 FLAC 编解码库，实现 RFC 9639、STREAMINFO/VORBIS_COMMENT、CRC-8/CRC-16、MD5、WAV 与内存 PCM 接口，零外部依赖，兼容 FPC/Lazarus 与 Delphi，MIT 许可。">
+  <meta property="og:url" content="https://passbyyou888.github.io/z-flac.html">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Z-FLAC — 纯 Pascal 原生 FLAC 无损编解码库（RFC 9639）| Z Audio Libraries">
+  <meta name="twitter:description" content="Z-FLAC 是纯 Pascal 编写的独立原生 FLAC 编解码库，实现 RFC 9639、STREAMINFO/VORBIS_COMMENT、CRC-8/CRC-16、MD5、WAV 与内存 PCM 接口，零外部依赖，兼容 FPC/Lazarus 与 Delphi，MIT 许可。">
+  <link rel="stylesheet" href="style.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"Z-FLAC","alternateName":"Z-Flac / ZFLAC","description":"Z-FLAC 是纯 Pascal 编写的独立原生 FLAC 编解码库，实现 RFC 9639、STREAMINFO/VORBIS_COMMENT、CRC-8/CRC-16、MD5、WAV 与内存 PCM 接口，零外部依赖，兼容 FPC/Lazarus 与 Delphi，MIT 许可。","url":"https://passbyyou888.github.io/z-flac.html","codeRepository":"https://github.com/PassByYou888/Z-Flac","programmingLanguage":"Object Pascal","runtimePlatform":["Free Pascal 3.2.2","Lazarus 4.8","Delphi 13"],"author":{"@type":"Person","name":"老张","url":"https://github.com/PassByYou888"},"isPartOf":{"@type":"WebSite","name":"Z Audio Libraries","url":"https://passbyyou888.github.io/"},"keywords":"FLAC, RFC 9639, FLAC 编码器, FLAC 解码器, 无损音频, 无损压缩, STREAMINFO, VORBIS_COMMENT, CRC-8, CRC-16, MD5, LPC, Rice 编码, WAV 转 FLAC, Pascal, Delphi, FPC, Lazarus, MIT","license":"https://github.com/PassByYou888/Z-Flac/blob/main/LICENSE"}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Z Audio Libraries","item":"https://passbyyou888.github.io/"},{"@type":"ListItem","position":2,"name":"Z-FLAC","item":"https://passbyyou888.github.io/z-flac.html"}]}</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html" aria-label="Z Audio Libraries 首页">
+      <span class="brand-mark" aria-hidden="true">Z</span>
+      <span>Z Audio Libraries</span>
+    </a>
+    <nav class="nav" aria-label="主导航">
+      <a href="index.html">全部项目</a>
+      <a href="z-mp3.html">Z-MP3</a><a href="z-flac.html">Z-FLAC</a><a href="z-opus.html">Z-Opus</a><a href="z-aac.html">Z-AAC</a>
+      <a href="https://github.com/PassByYou888" rel="noopener">GitHub ↗</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <div class="wrap breadcrumbs" aria-label="面包屑"><a href="index.html">Z Audio Libraries</a> / Z-FLAC</div>
+  <section class="project-hero">
+    <div class="wrap">
+      <h1>Z-FLAC</h1>
+      <p class="project-sub">纯 Pascal 原生 FLAC 无损编解码库</p>
+      <p class="lead">独立的纯 Pascal 原生 FLAC 编码器与解码器，实现 RFC 9639 比特流、压缩级别 0–8、STREAMINFO / VORBIS_COMMENT 元数据、CRC-8 / CRC-16 与 MD5 校验，并提供 WAV、TStream 和内存 PCM 接口。</p>
+      <div class="meta-row"><span class="pill green">MIT</span><span class="pill blue">零外部依赖</span><span class="pill amber">RFC 9639</span><span class="pill ">无损音频</span></div>
+    </div>
+  </section>
+
+  <div class="wrap project-layout">
+    <div>
+      <article class="content-card">
+        <h2>项目概述</h2>
+        <p>独立的纯 Pascal 原生 FLAC 编码器与解码器，实现 RFC 9639 比特流、压缩级别 0–8、STREAMINFO / VORBIS_COMMENT 元数据、CRC-8 / CRC-16 与 MD5 校验，并提供 WAV、TStream 和内存 PCM 接口。</p>
+        <div class="en-box"><strong>English overview:</strong> Standalone pure-Pascal native FLAC encoder/decoder implementing RFC 9639 streams, compression levels 0–8, STREAMINFO/VORBIS_COMMENT metadata, CRC and MD5 verification, WAV and in-memory PCM APIs. Zero dependencies; FPC/Lazarus and Delphi; MIT.</div>
+      </article>
+
+      <section class="content-card" aria-labelledby="caps-title">
+        <h2 id="caps-title">核心能力</h2>
+        <ul class="clean"><li>原生 FLAC 编码：按帧评估 CONSTANT / VERBATIM / FIXED / LPC 子帧与分区 Rice 编码，支持独立声道与立体声去相关。</li><li>压缩级别 0–8：默认 5 级；从固定预测逐步扩展到最高 32 阶 LPC 与更细的分区搜索。</li><li>原生 FLAC 解码：支持各类标准子帧、最多 8 声道、CRC 与 MD5 校验，以及严格填充和连续性检查。</li><li>元数据：读写 STREAMINFO；解析并可写出 VORBIS_COMMENT；容忍并跳过 ID3v2 标签。</li><li>WAV 与流接口：读写 8/16/24/32-bit 整数 PCM WAV（含 EXTENSIBLE）；支持内存 Int32 PCM、TStream 与可定位流的增量编码。</li></ul>
+      </section>
+
+      <section class="content-card" aria-labelledby="quick-title">
+        <h2 id="quick-title">快速开始</h2>
+        <p>默认级别 5 的 WAV → FLAC → WAV 往返；需要自定义选项时使用 <code>FLACEncodeWavFileEx</code>。</p>
+        <pre><code>uses
+  FLAC;
+
+var
+  Err: string;
+begin
+  if not FLACEncodeWavFile(&#x27;input.wav&#x27;, &#x27;output.flac&#x27;, Err) then
+    WriteLn(&#x27;encode failed: &#x27;, Err)
+  else if not FLACDecodeToWavFile(&#x27;output.flac&#x27;, &#x27;back.wav&#x27;, Err) then
+    WriteLn(&#x27;decode failed: &#x27;, Err);
+end.</code></pre>
+      </section>
+
+      <section class="content-card" aria-labelledby="fit-title">
+        <h2 id="fit-title">适用场景与边界</h2>
+        <div class="two-col">
+          <div class="mini-panel"><h3>适合使用</h3><ul class="clean"><li>需要 FLAC 导入导出、音频归档或无损压缩的桌面工具与录音软件。</li><li>不希望依赖 libFLAC、FFmpeg 或运行时 DLL 的 Pascal 项目。</li><li>关注部署体积、源码可审计性和 FPC / Delphi 双编译器兼容性的场景。</li><li>学习 FLAC 帧结构、固定/LPC 预测、Rice 编码和 CRC/MD5 校验的参考实现。</li></ul></div>
+          <div class="mini-panel"><h3>边界与限制</h3><ul class="clean"><li>不支持 Ogg FLAC、随机样本定位、容器封装、播放、采集或网络流。</li><li>WAV 仅支持 8/16/24/32-bit 整数 PCM，不接受 IEEE float WAV；超过 4 GiB 的 RF64 写出未支持。</li><li>编码输出格式兼容且无损，但不保证与 libFLAC 逐位一致；仅 Windows x64 已实测。</li></ul></div>
+        </div>
+      </section>
+
+      <section class="content-card" aria-labelledby="kw-title">
+        <h2 id="kw-title">技术关键词</h2>
+        <p>以下关键词对应项目的格式范围、接口特征、目标编译器与生态标签。</p>
+        <div class="pill-row keywords"><span class="pill">FLAC</span><span class="pill">RFC 9639</span><span class="pill">FLAC 编码器</span><span class="pill">FLAC 解码器</span><span class="pill">无损音频</span><span class="pill">无损压缩</span><span class="pill">STREAMINFO</span><span class="pill">VORBIS_COMMENT</span><span class="pill">CRC-8</span><span class="pill">CRC-16</span><span class="pill">MD5</span><span class="pill">LPC</span><span class="pill">Rice 编码</span><span class="pill">WAV 转 FLAC</span><span class="pill">Pascal</span><span class="pill">Delphi</span><span class="pill">FPC</span><span class="pill">Lazarus</span><span class="pill">MIT</span></div>
+      </section>
+    </div>
+
+    <aside>
+      <section class="side-card" aria-labelledby="facts-title">
+        <h2 id="facts-title">关键信息</h2>
+        <dl class="fact-list"><div><dt>版本</dt><dd>1.0（<code>FLAC_LIBRARY_VERSION</code>）</dd></div><div><dt>许可证</dt><dd>MIT，Copyright (c) 2026 老张</dd></div><div><dt>源码形态</dt><dd>8 个 <code>.pas</code> 单元</dd></div><div><dt>验证工具链</dt><dd>FPC 3.2.2 / Lazarus 4.8；Delphi 13，Windows x64</dd></div><div><dt>验证结果</dt><dd>1489 / 1489 自测通过；与 FLAC 1.5.0 双向互操作</dd></div><div><dt>入口单元</dt><dd><code>src/FLAC.pas</code>；底层编码、解码与元数据单元独立</dd></div></dl>
+      </section>
+      <section class="side-card" style="margin-top:18px" aria-labelledby="links-title">
+        <h2 id="links-title">仓库与文档</h2>
+        <div class="link-list"><a href="https://github.com/PassByYou888/Z-Flac" rel="noopener"><span>GitHub 仓库</span><span>↗</span></a>
+        <a href="https://github.com/PassByYou888/Z-Flac#readme" rel="noopener"><span>README 中文</span><span>↗</span></a>
+        <a href="https://github.com/PassByYou888/Z-Flac/blob/main/README_en.md" rel="noopener"><span>README English</span><span>↗</span></a>
+        <a href="https://github.com/PassByYou888/Z-Flac/blob/main/llms.txt" rel="noopener"><span>llms.txt</span><span>↗</span></a>
+        <a href="https://github.com/PassByYou888/Z-Flac/tree/main/src" rel="noopener"><span>src 源码目录</span><span>↗</span></a>
+        <a href="https://github.com/PassByYou888/Z-Flac/blob/main/LICENSE" rel="noopener"><span>LICENSE</span><span>↗</span></a></div>
+      </section>
+      <section class="side-card" style="margin-top:18px" aria-labelledby="related-title">
+        <h2 id="related-title">同系列项目</h2>
+        <div class="link-list"><a href="z-mp3.html"><span>Z-MP3 · 纯 Pascal MP3 编解码库</span><span>→</span></a><a href="z-opus.html"><span>Z-Opus · 纯 Pascal CELT-only Opus 与 Ogg Opus 库</span><span>→</span></a><a href="z-aac.html"><span>Z-AAC · 纯 Pascal AAC-LC 与 ADTS / M4A 编解码库</span><span>→</span></a></div>
+      </section>
+    </aside>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>© 2026 老张 · Z Audio Libraries 公开索引站 · 最新内容以各 GitHub 仓库为准</div>
+    <div class="footer-links">
+      <a href="index.html">首页</a>
+      <a href="sitemap.xml">Sitemap</a>
+      <a href="llms.txt">llms.txt</a>
+      <a href="https://github.com/PassByYou888/PassByYou888.github.io" rel="noopener">站点源码</a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

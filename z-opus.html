@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Z-Opus — 纯 Pascal Opus（CELT-only）与 Ogg Opus 编解码库 | Z Audio Libraries</title>
+  <meta name="description" content="Z-Opus 是纯 Pascal 编写的独立 Opus（CELT-only）与 Ogg Opus 编解码库，支持 RFC 6716 配置 16–31、RFC 7845 .opus 读写、TStream 流接口、丢包补偿与 WAV 辅助，零外部依赖，兼容 FPC 与 Delphi。">
+  <meta name="keywords" content="Opus, CELT, CELT-only, RFC 6716, RFC 7845, Ogg Opus, OpusHead, OpusTags, Opus 编码器, Opus 解码器, 丢包补偿, DecodeLost, pre-skip, EOS 裁剪, Pascal, Delphi, FPC, libopus, BSD-3-Clause, MIT">
+  <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
+  <link rel="canonical" href="https://passbyyou888.github.io/z-opus.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:site_name" content="Z Audio Libraries">
+  <meta property="og:title" content="Z-Opus — 纯 Pascal Opus（CELT-only）与 Ogg Opus 编解码库 | Z Audio Libraries">
+  <meta property="og:description" content="Z-Opus 是纯 Pascal 编写的独立 Opus（CELT-only）与 Ogg Opus 编解码库，支持 RFC 6716 配置 16–31、RFC 7845 .opus 读写、TStream 流接口、丢包补偿与 WAV 辅助，零外部依赖，兼容 FPC 与 Delphi。">
+  <meta property="og:url" content="https://passbyyou888.github.io/z-opus.html">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Z-Opus — 纯 Pascal Opus（CELT-only）与 Ogg Opus 编解码库 | Z Audio Libraries">
+  <meta name="twitter:description" content="Z-Opus 是纯 Pascal 编写的独立 Opus（CELT-only）与 Ogg Opus 编解码库，支持 RFC 6716 配置 16–31、RFC 7845 .opus 读写、TStream 流接口、丢包补偿与 WAV 辅助，零外部依赖，兼容 FPC 与 Delphi。">
+  <link rel="stylesheet" href="style.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"Z-Opus","alternateName":"Z-Opus / ZOPUS","description":"Z-Opus 是纯 Pascal 编写的独立 Opus（CELT-only）与 Ogg Opus 编解码库，支持 RFC 6716 配置 16–31、RFC 7845 .opus 读写、TStream 流接口、丢包补偿与 WAV 辅助，零外部依赖，兼容 FPC 与 Delphi。","url":"https://passbyyou888.github.io/z-opus.html","codeRepository":"https://github.com/PassByYou888/Z-Opus","programmingLanguage":"Object Pascal","runtimePlatform":["Free Pascal 3.2.2","Lazarus 4.8","Delphi 13"],"author":{"@type":"Person","name":"老张","url":"https://github.com/PassByYou888"},"isPartOf":{"@type":"WebSite","name":"Z Audio Libraries","url":"https://passbyyou888.github.io/"},"keywords":"Opus, CELT, CELT-only, RFC 6716, RFC 7845, Ogg Opus, OpusHead, OpusTags, Opus 编码器, Opus 解码器, 丢包补偿, DecodeLost, pre-skip, EOS 裁剪, Pascal, Delphi, FPC, libopus, BSD-3-Clause, MIT","license":"https://github.com/PassByYou888/Z-Opus/blob/main/LICENSE"}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Z Audio Libraries","item":"https://passbyyou888.github.io/"},{"@type":"ListItem","position":2,"name":"Z-Opus","item":"https://passbyyou888.github.io/z-opus.html"}]}</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html" aria-label="Z Audio Libraries 首页">
+      <span class="brand-mark" aria-hidden="true">Z</span>
+      <span>Z Audio Libraries</span>
+    </a>
+    <nav class="nav" aria-label="主导航">
+      <a href="index.html">全部项目</a>
+      <a href="z-mp3.html">Z-MP3</a><a href="z-flac.html">Z-FLAC</a><a href="z-opus.html">Z-Opus</a><a href="z-aac.html">Z-AAC</a>
+      <a href="https://github.com/PassByYou888" rel="noopener">GitHub ↗</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <div class="wrap breadcrumbs" aria-label="面包屑"><a href="index.html">Z Audio Libraries</a> / Z-Opus</div>
+  <section class="project-hero">
+    <div class="wrap">
+      <h1>Z-Opus</h1>
+      <p class="project-sub">纯 Pascal CELT-only Opus 与 Ogg Opus 库</p>
+      <p class="lead">独立的纯 Pascal Opus 编解码库与 Ogg Opus 容器实现，覆盖 RFC 6716 的 CELT-only 子集（固定 48 kHz、单/双声道、2.5–20 ms 帧）及 RFC 7845 <code>.opus</code> 读写，支持流式接口、丢包补偿和 WAV/raw float32 辅助。</p>
+      <div class="meta-row"><span class="pill green">MIT + BSD-3</span><span class="pill blue">零外部依赖</span><span class="pill amber">RFC 6716 / 7845</span><span class="pill ">CELT-only</span></div>
+    </div>
+  </section>
+
+  <div class="wrap project-layout">
+    <div>
+      <article class="content-card">
+        <h2>项目概述</h2>
+        <p>独立的纯 Pascal Opus 编解码库与 Ogg Opus 容器实现，覆盖 RFC 6716 的 CELT-only 子集（固定 48 kHz、单/双声道、2.5–20 ms 帧）及 RFC 7845 <code>.opus</code> 读写，支持流式接口、丢包补偿和 WAV/raw float32 辅助。</p>
+        <div class="en-box"><strong>English overview:</strong> Standalone pure-Pascal Opus (CELT-only subset of RFC 6716) codec and Ogg Opus (.opus, RFC 7845) container library with TStream-first I/O, packet-loss concealment and WAV/raw helpers. Zero dependencies; FPC/Lazarus and Delphi.</div>
+      </article>
+
+      <section class="content-card" aria-labelledby="caps-title">
+        <h2 id="caps-title">核心能力</h2>
+        <ul class="clean"><li>CELT-only Opus（RFC 6716）：TOC 配置 16–31，固定 48 kHz，单/双声道，2.5 / 5 / 10 / 20 ms 帧；SILK 与 hybrid 包报告为不支持。</li><li>编码与解码类：<code>TOpusEncoder.Encode</code> 将一帧交错 float32 PCM 编为一个包；<code>TOpusDecoder.Decode</code> 还原 PCM，并用 <code>DecodeLost</code> 做丢包补偿。</li><li>Ogg Opus（RFC 7845）：读写 <code>OpusHead</code> / <code>OpusTags</code>、Ogg 页、CRC-32、granule position、pre-skip、EOS 裁剪与输出增益。</li><li>流优先 API：Ogg 读写器基于调用方持有的 <code>TStream</code>；WAV 16-bit PCM 与 raw float32 辅助同样提供流/文件包装。</li><li>三级访问：单次文件/流高层助手、增量 <code>TOpusOggWriter</code> / <code>TOpusOggReader</code>，以及原始包级 <code>TOpusEncoder</code> / <code>TOpusDecoder</code>。</li></ul>
+      </section>
+
+      <section class="content-card" aria-labelledby="quick-title">
+        <h2 id="quick-title">快速开始</h2>
+        <p>高层文件助手示例：保存标准 <code>.opus</code> 并解码为 16-bit WAV。</p>
+        <pre><code>uses
+  Opus.Types, Opus, Opus.Ogg;
+
+// Encode interleaved 48 kHz float PCM to a standard .opus file
+SaveOggOpusFile(&#x27;output.opus&#x27;, PCM, Channels, 64000);
+
+// Convert an Ogg Opus file to 16-bit WAV
+DecodeOggOpusToWavFile(&#x27;output.opus&#x27;, &#x27;decoded.wav&#x27;);</code></pre>
+      </section>
+
+      <section class="content-card" aria-labelledby="fit-title">
+        <h2 id="fit-title">适用场景与边界</h2>
+        <div class="two-col">
+          <div class="mini-panel"><h3>适合使用</h3><ul class="clean"><li>需要 Opus 包编码/解码或 &lt;code&gt;.opus&lt;/code&gt; 读写、但不想引入 libopus、FFmpeg 或大型音频框架的项目。</li><li>希望获得可审计纯源码、且需要 FPC / Delphi 双编译器支持的桌面或命令行工具。</li><li>学习 CELT 比特流、Ogg Opus 封装或纯 Pascal 编解码器结构的场景。</li><li>作为更大媒体栈中的 Opus 编解码层。</li></ul></div>
+          <div class="mini-panel"><h3>边界与限制</h3><ul class="clean"><li>不是完整 libopus：不支持 SILK、hybrid、8/12/16/24 kHz 输出、VBR/CVBR/DTX，编码器也不是 libopus 的逐位复制。</li><li>Ogg 仅支持 mapping family 0（单/双声道）、顺序读取，不支持随机定位、链式流或多路复用流。</li><li>仅支持小端目标；目前仅 Windows x64 实测。不含播放器、设备、重采样、RTP/WebRTC 或 C ABI/FFI。</li></ul></div>
+        </div>
+      </section>
+
+      <section class="content-card" aria-labelledby="kw-title">
+        <h2 id="kw-title">技术关键词</h2>
+        <p>以下关键词对应项目的格式范围、接口特征、目标编译器与生态标签。</p>
+        <div class="pill-row keywords"><span class="pill">Opus</span><span class="pill">CELT</span><span class="pill">CELT-only</span><span class="pill">RFC 6716</span><span class="pill">RFC 7845</span><span class="pill">Ogg Opus</span><span class="pill">OpusHead</span><span class="pill">OpusTags</span><span class="pill">Opus 编码器</span><span class="pill">Opus 解码器</span><span class="pill">丢包补偿</span><span class="pill">DecodeLost</span><span class="pill">pre-skip</span><span class="pill">EOS 裁剪</span><span class="pill">Pascal</span><span class="pill">Delphi</span><span class="pill">FPC</span><span class="pill">libopus</span><span class="pill">BSD-3-Clause</span><span class="pill">MIT</span></div>
+      </section>
+    </div>
+
+    <aside>
+      <section class="side-card" aria-labelledby="facts-title">
+        <h2 id="facts-title">关键信息</h2>
+        <dl class="fact-list"><div><dt>版本标签</dt><dd>1.5.2-pascal-1.0（<code>OPUS_VERSION</code>）</dd></div><div><dt>许可证</dt><dd>原包装/Ogg/示例/文档为 MIT；libopus 派生 CELT 单元与数据表为 BSD-3-Clause</dd></div><div><dt>源码形态</dt><dd>公开单元 + 内部 CELT 单元及 <code>.inc</code> 数据表</dd></div><div><dt>验证工具链</dt><dd>FPC 3.2.2 Win64；Delphi 13 <code>dcc64</code> Win64（<code>dcc32</code> 库单元编译通过）</dd></div><div><dt>验证结果</dt><dd>1369 通过 / 0 失败；OpusStudio Release 与 Debug 自测通过</dd></div><div><dt>入口单元</dt><dd><code>src/Opus.Types.pas</code>、<code>src/Opus.pas</code>、<code>src/Opus.Ogg.pas</code></dd></div></dl>
+      </section>
+      <section class="side-card" style="margin-top:18px" aria-labelledby="links-title">
+        <h2 id="links-title">仓库与文档</h2>
+        <div class="link-list"><a href="https://github.com/PassByYou888/Z-Opus" rel="noopener"><span>GitHub 仓库</span><span>↗</span></a>
+        <a href="https://github.com/PassByYou888/Z-Opus#readme" rel="noopener"><span>README 中文</span><span>↗</span></a>
+        <a href="https://github.com/PassByYou888/Z-Opus/blob/main/README_en.md" rel="noopener"><span>README English</span><span>↗</span></a>
+        <a href="https://github.com/PassByYou888/Z-Opus/blob/main/llms.txt" rel="noopener"><span>llms.txt</span><span>↗</span></a>
+        <a href="https://github.com/PassByYou888/Z-Opus/tree/main/src" rel="noopener"><span>src 源码目录</span><span>↗</span></a>
+        <a href="https://github.com/PassByYou888/Z-Opus/blob/main/LICENSE" rel="noopener"><span>LICENSE</span><span>↗</span></a></div>
+      </section>
+      <section class="side-card" style="margin-top:18px" aria-labelledby="related-title">
+        <h2 id="related-title">同系列项目</h2>
+        <div class="link-list"><a href="z-mp3.html"><span>Z-MP3 · 纯 Pascal MP3 编解码库</span><span>→</span></a><a href="z-flac.html"><span>Z-FLAC · 纯 Pascal 原生 FLAC 无损编解码库</span><span>→</span></a><a href="z-aac.html"><span>Z-AAC · 纯 Pascal AAC-LC 与 ADTS / M4A 编解码库</span><span>→</span></a></div>
+      </section>
+    </aside>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>© 2026 老张 · Z Audio Libraries 公开索引站 · 最新内容以各 GitHub 仓库为准</div>
+    <div class="footer-links">
+      <a href="index.html">首页</a>
+      <a href="sitemap.xml">Sitemap</a>
+      <a href="llms.txt">llms.txt</a>
+      <a href="https://github.com/PassByYou888/PassByYou888.github.io" rel="noopener">站点源码</a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

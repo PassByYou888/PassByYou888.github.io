@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Z-AAC — 纯 Pascal AAC-LC 编解码库（ADTS / M4A / WAV）| Z Audio Libraries</title>
+  <meta name="description" content="Z-AAC 是纯 Pascal 编写的独立 AAC-LC 编解码库，支持 ISO/IEC 14496-3、ADTS、M4A、WAV、内存/TStream/文件三层接口，零外部依赖，兼容 FPC/Lazarus 与 Delphi，代码 MIT 许可。">
+  <meta name="keywords" content="AAC, AAC-LC, MPEG-4 Audio, ISO/IEC 14496-3, AAC 编码器, AAC 解码器, ADTS, M4A, MP4 音频, ISO BMFF, WAV, PCM, float32, Huffman, MDCT, Pascal, Delphi, FPC, Lazarus, MIT, AAC 专利">
+  <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
+  <link rel="canonical" href="https://passbyyou888.github.io/z-aac.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:site_name" content="Z Audio Libraries">
+  <meta property="og:title" content="Z-AAC — 纯 Pascal AAC-LC 编解码库（ADTS / M4A / WAV）| Z Audio Libraries">
+  <meta property="og:description" content="Z-AAC 是纯 Pascal 编写的独立 AAC-LC 编解码库，支持 ISO/IEC 14496-3、ADTS、M4A、WAV、内存/TStream/文件三层接口，零外部依赖，兼容 FPC/Lazarus 与 Delphi，代码 MIT 许可。">
+  <meta property="og:url" content="https://passbyyou888.github.io/z-aac.html">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Z-AAC — 纯 Pascal AAC-LC 编解码库（ADTS / M4A / WAV）| Z Audio Libraries">
+  <meta name="twitter:description" content="Z-AAC 是纯 Pascal 编写的独立 AAC-LC 编解码库，支持 ISO/IEC 14496-3、ADTS、M4A、WAV、内存/TStream/文件三层接口，零外部依赖，兼容 FPC/Lazarus 与 Delphi，代码 MIT 许可。">
+  <link rel="stylesheet" href="style.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"Z-AAC","alternateName":"Z-AAC / ZAAC","description":"Z-AAC 是纯 Pascal 编写的独立 AAC-LC 编解码库，支持 ISO/IEC 14496-3、ADTS、M4A、WAV、内存/TStream/文件三层接口，零外部依赖，兼容 FPC/Lazarus 与 Delphi，代码 MIT 许可。","url":"https://passbyyou888.github.io/z-aac.html","codeRepository":"https://github.com/PassByYou888/Z-AAC","programmingLanguage":"Object Pascal","runtimePlatform":["Free Pascal 3.2.2","Lazarus 4.8","Delphi 13"],"author":{"@type":"Person","name":"老张","url":"https://github.com/PassByYou888"},"isPartOf":{"@type":"WebSite","name":"Z Audio Libraries","url":"https://passbyyou888.github.io/"},"keywords":"AAC, AAC-LC, MPEG-4 Audio, ISO/IEC 14496-3, AAC 编码器, AAC 解码器, ADTS, M4A, MP4 音频, ISO BMFF, WAV, PCM, float32, Huffman, MDCT, Pascal, Delphi, FPC, Lazarus, MIT, AAC 专利","license":"https://github.com/PassByYou888/Z-AAC/blob/main/LICENSE"}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Z Audio Libraries","item":"https://passbyyou888.github.io/"},{"@type":"ListItem","position":2,"name":"Z-AAC","item":"https://passbyyou888.github.io/z-aac.html"}]}</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html" aria-label="Z Audio Libraries 首页">
+      <span class="brand-mark" aria-hidden="true">Z</span>
+      <span>Z Audio Libraries</span>
+    </a>
+    <nav class="nav" aria-label="主导航">
+      <a href="index.html">全部项目</a>
+      <a href="z-mp3.html">Z-MP3</a><a href="z-flac.html">Z-FLAC</a><a href="z-opus.html">Z-Opus</a><a href="z-aac.html">Z-AAC</a>
+      <a href="https://github.com/PassByYou888" rel="noopener">GitHub ↗</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <div class="wrap breadcrumbs" aria-label="面包屑"><a href="index.html">Z Audio Libraries</a> / Z-AAC</div>
+  <section class="project-hero">
+    <div class="wrap">
+      <h1>Z-AAC</h1>
+      <p class="project-sub">纯 Pascal AAC-LC 与 ADTS / M4A 编解码库</p>
+      <p class="lead">独立的纯 Pascal AAC-LC（ISO/IEC 14496-3，object type 2）编码器与解码器，支持 ADTS、M4A（仅音频 ISO BMFF）与 WAV 读写，提供内存、TStream 和文件三层接口。仅依赖标准 RTL，代码采用 MIT 许可（不包含 AAC 专利许可）。</p>
+      <div class="meta-row"><span class="pill green">MIT（仅代码）</span><span class="pill blue">零外部依赖</span><span class="pill amber">AAC-LC</span><span class="pill ">ADTS / M4A</span></div>
+    </div>
+  </section>
+
+  <div class="wrap project-layout">
+    <div>
+      <article class="content-card">
+        <h2>项目概述</h2>
+        <p>独立的纯 Pascal AAC-LC（ISO/IEC 14496-3，object type 2）编码器与解码器，支持 ADTS、M4A（仅音频 ISO BMFF）与 WAV 读写，提供内存、TStream 和文件三层接口。仅依赖标准 RTL，代码采用 MIT 许可（不包含 AAC 专利许可）。</p>
+        <div class="en-box"><strong>English overview:</strong> Standalone pure-Pascal ISO/IEC 14496-3 AAC-LC encoder/decoder with ADTS, audio-only M4A (ISO BMFF) and WAV I/O, plus memory, TStream and file APIs. Zero dependencies; FPC/Lazarus and Delphi; source code under MIT (no AAC patent license).</div>
+      </article>
+
+      <section class="content-card" aria-labelledby="caps-title">
+        <h2 id="caps-title">核心能力</h2>
+        <ul class="clean"><li>AAC-LC 编码：13 个标准采样率（7350–96000 Hz）、单/双声道、8–512 kbps；输出 ADTS 帧或 M4A 中的裸 AAC-LC access unit。</li><li>AAC-LC 解码：解析 ADTS 或 M4A，支持长短窗、正弦/KBD 窗、section/scalefactor Huffman、pulses、TNS、mid/side、intensity stereo、PNS、IMDCT 与重叠相加，输出交错 float32 PCM。</li><li>ADTS：编码、解码、探测/CRC 元数据、解析与构建 7 字节头；单帧长度上限 8191 字节。</li><li>M4A：读写仅音频 ISO BMFF，支持探测、编解码，以及 ADTS ↔ M4A 转换（<code>AACM4AWriteFromAdts</code> / <code>AACM4AExtractAdts</code>）。</li><li>WAV：读取 8/16/24/32-bit 整数 PCM、32-bit float 与 EXTENSIBLE，写出 16-bit PCM；格式逻辑统一位于 <code>TStream</code> 层。</li></ul>
+      </section>
+
+      <section class="content-card" aria-labelledby="quick-title">
+        <h2 id="quick-title">快速开始</h2>
+        <p>ADTS 文件助手示例；M4A 路径使用 <code>AACM4AEncodeWavFile</code> / <code>AACM4ADecodeWavFile</code>。</p>
+        <pre><code>uses
+  AAC.Types, AAC;
+
+var
+  ok: Boolean;
+  err: string;
+  frames: Int64;
+begin
+  ok := AACEncodeWavFile(&#x27;input.wav&#x27;, &#x27;output.aac&#x27;, 128, err);
+  if ok then
+    ok := AACDecodeWavFile(&#x27;output.aac&#x27;, &#x27;back.wav&#x27;, frames, err);
+  if not ok then
+    WriteLn(err);
+end.</code></pre>
+      </section>
+
+      <section class="content-card" aria-labelledby="fit-title">
+        <h2 id="fit-title">适用场景与边界</h2>
+        <div class="two-col">
+          <div class="mini-panel"><h3>适合使用</h3><ul class="clean"><li>需要 AAC-LC 编解码或 ADTS / M4A / WAV 转换的桌面工具、批处理程序与命令行工具。</li><li>希望获得小体积、自包含 AAC 组件，而不依赖 FFmpeg、FAAD2、fdk-aac 或运行时 DLL 的 Pascal 项目。</li><li>学习 AAC-LC 比特流、ADTS 帧结构、M4A box 布局或纯 Pascal 编解码组织的场景。</li><li>作为 Z-MediaKit 等更大管线中的 AAC-LC 层。</li></ul></div>
+          <div class="mini-panel"><h3>边界与限制</h3><ul class="clean"><li>仅支持 AAC-LC、单/双声道与 13 个标准采样率；不支持 Main / SSR / LTP / HE-AAC / xHE-AAC 或多声道。</li><li>编码器为简单确定性实现：ONLY_LONG 窗、无心理声学模型；编码端不支持短窗切换、mid/side、intensity、PNS、TNS、pulse 或无缝元数据。</li><li>通用 ADTS 输出包含 1024 样本 priming 帧且无无缝元数据；FPC 与 Delphi 编码输出可能因 RTL 三角函数末位舍入而相差少量字节。</li><li>仅支持小端目标；MIT 仅覆盖代码版权，不授予 AAC 专利许可，商业分发前应自行评估专利。</li></ul></div>
+        </div>
+      </section>
+
+      <section class="content-card" aria-labelledby="kw-title">
+        <h2 id="kw-title">技术关键词</h2>
+        <p>以下关键词对应项目的格式范围、接口特征、目标编译器与生态标签。</p>
+        <div class="pill-row keywords"><span class="pill">AAC</span><span class="pill">AAC-LC</span><span class="pill">MPEG-4 Audio</span><span class="pill">ISO/IEC 14496-3</span><span class="pill">AAC 编码器</span><span class="pill">AAC 解码器</span><span class="pill">ADTS</span><span class="pill">M4A</span><span class="pill">MP4 音频</span><span class="pill">ISO BMFF</span><span class="pill">WAV</span><span class="pill">PCM</span><span class="pill">float32</span><span class="pill">Huffman</span><span class="pill">MDCT</span><span class="pill">Pascal</span><span class="pill">Delphi</span><span class="pill">FPC</span><span class="pill">Lazarus</span><span class="pill">MIT</span><span class="pill">AAC 专利</span></div>
+      </section>
+    </div>
+
+    <aside>
+      <section class="side-card" aria-labelledby="facts-title">
+        <h2 id="facts-title">关键信息</h2>
+        <dl class="fact-list"><div><dt>版本</dt><dd>1.2（<code>AAC_LIBRARY_VERSION</code>）</dd></div><div><dt>代码许可</dt><dd>MIT；不授予任何 AAC 专利许可</dd></div><div><dt>源码形态</dt><dd>9 个 <code>.pas</code> 单元 + 2 个 <code>.inc</code></dd></div><div><dt>验证工具链</dt><dd>FPC 3.2.2（Win64 / Debian 13 x64）；Delphi 13（Win64 / Win32 / Linux x64）</dd></div><div><dt>验证结果</dt><dd>129 / 129 自测通过；与 FFmpeg 3.4.2 双向互操作通过</dd></div><div><dt>入口单元</dt><dd><code>src/AAC.pas</code>（<code>uses AAC.Types, AAC;</code>）</dd></div></dl>
+      </section>
+      <section class="side-card" style="margin-top:18px" aria-labelledby="links-title">
+        <h2 id="links-title">仓库与文档</h2>
+        <div class="link-list"><a href="https://github.com/PassByYou888/Z-AAC" rel="noopener"><span>GitHub 仓库</span><span>↗</span></a>
+        <a href="https://github.com/PassByYou888/Z-AAC#readme" rel="noopener"><span>README 中文</span><span>↗</span></a>
+        <a href="https://github.com/PassByYou888/Z-AAC/blob/main/README_en.md" rel="noopener"><span>README English</span><span>↗</span></a>
+        <a href="https://github.com/PassByYou888/Z-AAC/blob/main/llms.txt" rel="noopener"><span>llms.txt</span><span>↗</span></a>
+        <a href="https://github.com/PassByYou888/Z-AAC/tree/main/src" rel="noopener"><span>src 源码目录</span><span>↗</span></a>
+        <a href="https://github.com/PassByYou888/Z-AAC/blob/main/LICENSE" rel="noopener"><span>LICENSE</span><span>↗</span></a></div>
+      </section>
+      <section class="side-card" style="margin-top:18px" aria-labelledby="related-title">
+        <h2 id="related-title">同系列项目</h2>
+        <div class="link-list"><a href="z-mp3.html"><span>Z-MP3 · 纯 Pascal MP3 编解码库</span><span>→</span></a><a href="z-flac.html"><span>Z-FLAC · 纯 Pascal 原生 FLAC 无损编解码库</span><span>→</span></a><a href="z-opus.html"><span>Z-Opus · 纯 Pascal CELT-only Opus 与 Ogg Opus 库</span><span>→</span></a></div>
+      </section>
+    </aside>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>© 2026 老张 · Z Audio Libraries 公开索引站 · 最新内容以各 GitHub 仓库为准</div>
+    <div class="footer-links">
+      <a href="index.html">首页</a>
+      <a href="sitemap.xml">Sitemap</a>
+      <a href="llms.txt">llms.txt</a>
+      <a href="https://github.com/PassByYou888/PassByYou888.github.io" rel="noopener">站点源码</a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

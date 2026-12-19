@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Z-MP3 — 纯 Pascal MP3 编解码库（MPEG-1 Layer III）| Z Audio Libraries</title>
+  <meta name="description" content="Z-MP3 是纯 Pascal 编写的独立 MP3 编解码库，支持 MPEG-1 Layer III 编码与解码、WAV 读写、ID3 跳过、Xing/LAME 无缝信息和定位，零外部依赖，兼容 FPC/Lazarus 与 Delphi，MIT 许可。">
+  <meta name="keywords" content="MP3, MPEG-1 Layer III, MP3 编码器, MP3 解码器, CBR, VBR, Xing, LAME, ID3, WAV 转 MP3, MP3 转 WAV, Pascal, Delphi, FPC, Lazarus, 零依赖, MIT">
+  <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
+  <link rel="canonical" href="https://passbyyou888.github.io/z-mp3.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:site_name" content="Z Audio Libraries">
+  <meta property="og:title" content="Z-MP3 — 纯 Pascal MP3 编解码库（MPEG-1 Layer III）| Z Audio Libraries">
+  <meta property="og:description" content="Z-MP3 是纯 Pascal 编写的独立 MP3 编解码库，支持 MPEG-1 Layer III 编码与解码、WAV 读写、ID3 跳过、Xing/LAME 无缝信息和定位，零外部依赖，兼容 FPC/Lazarus 与 Delphi，MIT 许可。">
+  <meta property="og:url" content="https://passbyyou888.github.io/z-mp3.html">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Z-MP3 — 纯 Pascal MP3 编解码库（MPEG-1 Layer III）| Z Audio Libraries">
+  <meta name="twitter:description" content="Z-MP3 是纯 Pascal 编写的独立 MP3 编解码库，支持 MPEG-1 Layer III 编码与解码、WAV 读写、ID3 跳过、Xing/LAME 无缝信息和定位，零外部依赖，兼容 FPC/Lazarus 与 Delphi，MIT 许可。">
+  <link rel="stylesheet" href="style.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"Z-MP3","alternateName":"Z-Mp3 / ZMP3","description":"Z-MP3 是纯 Pascal 编写的独立 MP3 编解码库，支持 MPEG-1 Layer III 编码与解码、WAV 读写、ID3 跳过、Xing/LAME 无缝信息和定位，零外部依赖，兼容 FPC/Lazarus 与 Delphi，MIT 许可。","url":"https://passbyyou888.github.io/z-mp3.html","codeRepository":"https://github.com/PassByYou888/Z-MP3","programmingLanguage":"Object Pascal","runtimePlatform":["Free Pascal 3.2.2","Lazarus 4.8","Delphi 13"],"author":{"@type":"Person","name":"老张","url":"https://github.com/PassByYou888"},"isPartOf":{"@type":"WebSite","name":"Z Audio Libraries","url":"https://passbyyou888.github.io/"},"keywords":"MP3, MPEG-1 Layer III, MP3 编码器, MP3 解码器, CBR, VBR, Xing, LAME, ID3, WAV 转 MP3, MP3 转 WAV, Pascal, Delphi, FPC, Lazarus, 零依赖, MIT","license":"https://github.com/PassByYou888/Z-MP3/blob/main/LICENSE"}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Z Audio Libraries","item":"https://passbyyou888.github.io/"},{"@type":"ListItem","position":2,"name":"Z-MP3","item":"https://passbyyou888.github.io/z-mp3.html"}]}</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html" aria-label="Z Audio Libraries 首页">
+      <span class="brand-mark" aria-hidden="true">Z</span>
+      <span>Z Audio Libraries</span>
+    </a>
+    <nav class="nav" aria-label="主导航">
+      <a href="index.html">全部项目</a>
+      <a href="z-mp3.html">Z-MP3</a><a href="z-flac.html">Z-FLAC</a><a href="z-opus.html">Z-Opus</a><a href="z-aac.html">Z-AAC</a>
+      <a href="https://github.com/PassByYou888" rel="noopener">GitHub ↗</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <div class="wrap breadcrumbs" aria-label="面包屑"><a href="index.html">Z Audio Libraries</a> / Z-MP3</div>
+  <section class="project-hero">
+    <div class="wrap">
+      <h1>Z-MP3</h1>
+      <p class="project-sub">纯 Pascal MP3 编解码库</p>
+      <p class="lead">独立的纯 Pascal MPEG-1 Layer III（MP3）编解码库，提供 WAV 读写、ID3 标签跳过、Xing/LAME 无缝播放信息与 PCM 定位能力。仅依赖标准 RTL，可直接复制源码集成到 FPC/Lazarus 与 Delphi 项目。</p>
+      <div class="meta-row"><span class="pill green">MIT</span><span class="pill blue">零外部依赖</span><span class="pill amber">FPC + Delphi</span><span class="pill ">MPEG-1 Layer III</span></div>
+    </div>
+  </section>
+
+  <div class="wrap project-layout">
+    <div>
+      <article class="content-card">
+        <h2>项目概述</h2>
+        <p>独立的纯 Pascal MPEG-1 Layer III（MP3）编解码库，提供 WAV 读写、ID3 标签跳过、Xing/LAME 无缝播放信息与 PCM 定位能力。仅依赖标准 RTL，可直接复制源码集成到 FPC/Lazarus 与 Delphi 项目。</p>
+        <div class="en-box"><strong>English overview:</strong> Standalone pure-Pascal MP3 encoder/decoder implementing MPEG-1 Layer III, with WAV I/O, ID3 skip, Xing/LAME gapless metadata, probing and seeking. Zero external dependencies; FPC/Lazarus and Delphi; MIT licensed.</div>
+      </article>
+
+      <section class="content-card" aria-labelledby="caps-title">
+        <h2 id="caps-title">核心能力</h2>
+        <ul class="clean"><li>MPEG-1 Layer III 编码：32 / 44.1 / 48 kHz，单声道或立体声，门面 CBR 32–320 kbps，并可通过 <code>VbrTargetSnr</code> 启用逐帧 VBR。</li><li>MP3 解码：MPEG-1 / 2 / 2.5 Layer III，并包含共享帧头的 Layer I/II 路径；输出为 <code>[-1, 1)</code> 的交错 float32 PCM。</li><li>WAV 读写与探测：流接口和文件包装，门面 WAV 读取支持单声道/立体声，写出 16-bit PCM。</li><li>容器辅助：跳过 ID3v2 与尾部 ID3v1、扫描首帧、解析 Xing/Info 与 LAME 延迟/填充信息、PCM 游标与定位。</li><li>可选 SSE2 合成内核，带运行时开关；不可用时回退到可移植的参考 Pascal 实现。</li></ul>
+      </section>
+
+      <section class="content-card" aria-labelledby="quick-title">
+        <h2 id="quick-title">快速开始</h2>
+        <p>高层门面示例：WAV 编码为 128 kbps MP3，再解码回 WAV。</p>
+        <pre><code>uses
+  SysUtils, MP3;
+
+var
+  err: string;
+begin
+  if not MP3EncodeWavFile(&#x27;input.wav&#x27;, &#x27;output.mp3&#x27;, 128, err) then
+    WriteLn(&#x27;encode failed: &#x27;, err)
+  else if not MP3DecodeToWavFile(&#x27;output.mp3&#x27;, &#x27;decoded.wav&#x27;, err) then
+    WriteLn(&#x27;decode failed: &#x27;, err);
+end.</code></pre>
+      </section>
+
+      <section class="content-card" aria-labelledby="fit-title">
+        <h2 id="fit-title">适用场景与边界</h2>
+        <div class="two-col">
+          <div class="mini-panel"><h3>适合使用</h3><ul class="clean"><li>需要纯 Pascal MP3 编码/解码或 WAV ↔ MP3 转换的桌面、命令行与服务端工具。</li><li>不希望引入 FFmpeg、LAME、libmad 或运行时 DLL 的项目。</li><li>需要帧探测、ID3 跳过、Xing/LAME 信息处理或学习 MPEG 音频结构的场景。</li></ul></div>
+          <div class="mini-panel"><h3>边界与限制</h3><ul class="clean"><li>编码器为简化实现：无主动心理声学模型、默认无逐频带 scale factor、无联合立体声，质量目标不是替代 LAME。</li><li>解码范围仅覆盖上述 MPEG 层与 ID3/Xing 处理，不含多声道、播放、录音、重采样或容器封装。</li><li>仅 Windows x64 在两种编译器下实测；其他目标平台需自行验证。</li></ul></div>
+        </div>
+      </section>
+
+      <section class="content-card" aria-labelledby="kw-title">
+        <h2 id="kw-title">技术关键词</h2>
+        <p>以下关键词对应项目的格式范围、接口特征、目标编译器与生态标签。</p>
+        <div class="pill-row keywords"><span class="pill">MP3</span><span class="pill">MPEG-1 Layer III</span><span class="pill">MP3 编码器</span><span class="pill">MP3 解码器</span><span class="pill">CBR</span><span class="pill">VBR</span><span class="pill">Xing</span><span class="pill">LAME</span><span class="pill">ID3</span><span class="pill">WAV 转 MP3</span><span class="pill">MP3 转 WAV</span><span class="pill">Pascal</span><span class="pill">Delphi</span><span class="pill">FPC</span><span class="pill">Lazarus</span><span class="pill">零依赖</span><span class="pill">MIT</span></div>
+      </section>
+    </div>
+
+    <aside>
+      <section class="side-card" aria-labelledby="facts-title">
+        <h2 id="facts-title">关键信息</h2>
+        <dl class="fact-list"><div><dt>版本</dt><dd>1.5（<code>MP3_LIBRARY_VERSION</code>）</dd></div><div><dt>许可证</dt><dd>MIT，Copyright (c) 2026 老张</dd></div><div><dt>源码形态</dt><dd>9 个 <code>.pas</code> 单元 + 4 个 <code>.inc</code></dd></div><div><dt>验证工具链</dt><dd>FPC 3.2.2 / Lazarus 4.8；Delphi 13（Studio 37.0），Windows x64</dd></div><div><dt>验证结果</dt><dd>200 / 200 项检查通过；12 / 12 个 demo 通过自测</dd></div><div><dt>入口单元</dt><dd><code>src/MP3.pas</code>；底层 <code>MP3.Encoder.pas</code> / <code>MP3.Decoder.pas</code></dd></div></dl>
+      </section>
+      <section class="side-card" style="margin-top:18px" aria-labelledby="links-title">
+        <h2 id="links-title">仓库与文档</h2>
+        <div class="link-list"><a href="https://github.com/PassByYou888/Z-MP3" rel="noopener"><span>GitHub 仓库</span><span>↗</span></a>
+        <a href="https://github.com/PassByYou888/Z-MP3#readme" rel="noopener"><span>README 中文</span><span>↗</span></a>
+        <a href="https://github.com/PassByYou888/Z-MP3/blob/main/README_en.md" rel="noopener"><span>README English</span><span>↗</span></a>
+        <a href="https://github.com/PassByYou888/Z-MP3/blob/main/llms.txt" rel="noopener"><span>llms.txt</span><span>↗</span></a>
+        <a href="https://github.com/PassByYou888/Z-MP3/tree/main/src" rel="noopener"><span>src 源码目录</span><span>↗</span></a>
+        <a href="https://github.com/PassByYou888/Z-MP3/blob/main/LICENSE" rel="noopener"><span>LICENSE</span><span>↗</span></a></div>
+      </section>
+      <section class="side-card" style="margin-top:18px" aria-labelledby="related-title">
+        <h2 id="related-title">同系列项目</h2>
+        <div class="link-list"><a href="z-flac.html"><span>Z-FLAC · 纯 Pascal 原生 FLAC 无损编解码库</span><span>→</span></a><a href="z-opus.html"><span>Z-Opus · 纯 Pascal CELT-only Opus 与 Ogg Opus 库</span><span>→</span></a><a href="z-aac.html"><span>Z-AAC · 纯 Pascal AAC-LC 与 ADTS / M4A 编解码库</span><span>→</span></a></div>
+      </section>
+    </aside>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>© 2026 老张 · Z Audio Libraries 公开索引站 · 最新内容以各 GitHub 仓库为准</div>
+    <div class="footer-links">
+      <a href="index.html">首页</a>
+      <a href="sitemap.xml">Sitemap</a>
+      <a href="llms.txt">llms.txt</a>
+      <a href="https://github.com/PassByYou888/PassByYou888.github.io" rel="noopener">站点源码</a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
