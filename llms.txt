@@ -11,6 +11,7 @@ Author: 老张 (https://github.com/PassByYou888)
   - Repository: https://github.com/PassByYou888/zNetV2
   - Release: https://github.com/PassByYou888/zNetV2/releases/tag/v1.0.0
   - Documentation: https://github.com/PassByYou888/zNetV2/blob/main/docs/README.md
+  - LLM index: https://github.com/PassByYou888/zNetV2/blob/main/llms.txt
   - Single-interface define: https://github.com/PassByYou888/zNetV2/blob/main/source/Z.Define.inc
 - [Z-MP3 — 纯 Pascal MP3 编解码库](https://passbyyou888.github.io/z-mp3.html): Z-MP3 是纯 Pascal 编写的独立 MP3 编解码库，支持 MPEG-1 Layer III 编码与解码、WAV 读写、ID3 跳过、Xing/LAME 无缝信息和定位，零外部依赖，兼容 FPC/Lazarus 与 Delphi，MIT 许可。
   - Repository: https://github.com/PassByYou888/Z-MP3
