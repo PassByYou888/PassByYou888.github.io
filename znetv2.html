@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>ZNetV2 — 纯 Pascal 网络与分布式应用内核（CrossSocket-FPC 单接口）| Z Libraries</title>
-  <meta name="description" content="ZNetV2 是 Z 系第二代纯 Pascal 网络与分布式应用内核：Z.Net / C4 / ZDB2 / FS3 全部构建在唯一网络接口 CrossSocket-FPC（Windows IOCP、Linux epoll、BSD/macOS kqueue）之上，兼容 Delphi 与 FPC/Lazarus，含 112 个示例工程与 10 篇系统性文档，MIT 许可。">
+  <meta name="description" content="ZNetV2 是 Z 系第二代纯 Pascal 网络与分布式应用内核：Z.Net / C4 / ZDB2 / FS3 全部构建在唯一网络接口 CrossSocket-FPC（Windows IOCP、Linux epoll、BSD/macOS kqueue）之上，兼容 Delphi 与 FPC/Lazarus，含 112 个示例工程（Delphi/Lazarus 各一套）（Delphi/Lazarus 各一套，共 224 个工程文件）与 10 篇系统性文档，MIT 许可。">
   <meta name="keywords" content="ZNetV2, zNet, 纯 Pascal, 网络库, 分布式, CrossSocket-FPC, IOCP, epoll, kqueue, TCP, Socket, C4 集群, ZDB2, FS3, p2pVM, 双通道, Delphi, FPC, Lazarus, Free Pascal, Z 体系, 开源">
   <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
   <link rel="canonical" href="https://passbyyou888.github.io/znetv2.html">
@@ -12,13 +12,13 @@
   <meta property="og:locale" content="zh_CN">
   <meta property="og:site_name" content="Z Libraries">
   <meta property="og:title" content="ZNetV2 — 纯 Pascal 网络与分布式应用内核（CrossSocket-FPC 单接口）">
-  <meta property="og:description" content="ZNetV2 把 Z.Net、C4 集群、ZDB2 大数据库与 FS3 文件系统整合为纯 Pascal 的跨平台内核：唯一网络接口 CrossSocket-FPC，Delphi 与 FPC/Lazarus 双编译器支持，112 个示例工程，10 篇系统性文档。">
+  <meta property="og:description" content="ZNetV2 把 Z.Net、C4 集群、ZDB2 大数据库与 FS3 文件系统整合为纯 Pascal 的跨平台内核：唯一网络接口 CrossSocket-FPC，Delphi 与 FPC/Lazarus 双编译器支持，112 个示例工程（Delphi/Lazarus 各一套），10 篇系统性文档。">
   <meta property="og:url" content="https://passbyyou888.github.io/znetv2.html">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="ZNetV2 — 纯 Pascal 网络与分布式应用内核（CrossSocket-FPC 单接口）">
-  <meta name="twitter:description" content="Z 系第二代网络与分布式应用内核：CrossSocket-FPC 单接口、Z.Net / C4 / ZDB2 / FS3、Delphi 与 FPC 双编译器、112 个示例工程、10 篇系统性文档。">
+  <meta name="twitter:description" content="Z 系第二代网络与分布式应用内核：CrossSocket-FPC 单接口、Z.Net / C4 / ZDB2 / FS3、Delphi 与 FPC 双编译器、112 个示例工程（Delphi/Lazarus 各一套）、10 篇系统性文档。">
   <link rel="stylesheet" href="style.css">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"ZNetV2","alternateName":"zNetV2 / ZNet V2","description":"ZNetV2 是 Z 系第二代纯 Pascal 网络与分布式应用内核，整合 Z.Net、C4 集群框架、ZDB2 大数据库与 FS3 文件系统；唯一网络接口为 CrossSocket-FPC（Windows IOCP / Linux epoll / BSD·macOS kqueue），旧 ICS/ICS9/DIOCP/Indy/Synapse 接口全部废弃。兼容 Delphi 与 FPC/Lazarus，含 112 个示例工程与 10 篇系统性文档。","url":"https://passbyyou888.github.io/znetv2.html","codeRepository":"https://github.com/PassByYou888/zNetV2","programmingLanguage":"Object Pascal","runtimePlatform":["Windows","Linux","BSD","macOS","Free Pascal 3.2.2","Lazarus","Delphi 13"],"version":"1.0.0","author":{"@type":"Person","name":"老张","url":"https://github.com/PassByYou888"},"isPartOf":{"@type":"WebSite","name":"Z Libraries","url":"https://passbyyou888.github.io/"},"keywords":"ZNetV2, Pascal, Delphi, FPC, Lazarus, CrossSocket-FPC, IOCP, epoll, kqueue, networking, distributed systems, C4, ZDB2, FS3, p2pVM, MIT","license":"https://github.com/PassByYou888/zNetV2/blob/main/LICENSE"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"ZNetV2","alternateName":"zNetV2 / ZNet V2","description":"ZNetV2 是 Z 系第二代纯 Pascal 网络与分布式应用内核，整合 Z.Net、C4 集群框架、ZDB2 大数据库与 FS3 文件系统；唯一网络接口为 CrossSocket-FPC（Windows IOCP / Linux epoll / BSD·macOS kqueue），旧 ICS/ICS9/DIOCP/Indy/Synapse 接口全部废弃。兼容 Delphi 与 FPC/Lazarus，含 112 个示例工程（Delphi/Lazarus 各一套）（Delphi/Lazarus 各一套，共 224 个工程文件）与 10 篇系统性文档。","url":"https://passbyyou888.github.io/znetv2.html","codeRepository":"https://github.com/PassByYou888/zNetV2","programmingLanguage":"Object Pascal","runtimePlatform":["Windows","Linux","BSD","macOS","Free Pascal 3.2.2","Lazarus","Delphi 13"],"version":"1.0.0","author":{"@type":"Person","name":"老张","url":"https://github.com/PassByYou888"},"isPartOf":{"@type":"WebSite","name":"Z Libraries","url":"https://passbyyou888.github.io/"},"keywords":"ZNetV2, Pascal, Delphi, FPC, Lazarus, CrossSocket-FPC, IOCP, epoll, kqueue, networking, distributed systems, C4, ZDB2, FS3, p2pVM, MIT","license":"https://github.com/PassByYou888/zNetV2/blob/main/LICENSE"}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Z Libraries","item":"https://passbyyou888.github.io/"},{"@type":"ListItem","position":2,"name":"ZNetV2","item":"https://passbyyou888.github.io/znetv2.html"}]}</script>
 </head>
 <body>
@@ -52,7 +52,7 @@
         <h2>项目概述</h2>
         <p>ZNetV2 是 ZNet 的第二代版本，面向高并发服务器、点对点隧道、分布式计算、海量数据存储与网盘文件系统。发布树由 CodeBuilder 按配置重建：主库 <code>source/</code> 279 个文件（<code>Z.Core</code>、<code>Z.Net</code>、<code>Z.Net.C4</code>、<code>Z.ZDB2</code>、<code>Z.Net.C4_FS3</code> 等）、副库 <code>source/sec/</code> 265 个文件（261 个 <code>sec.*</code> 单元 + 4 个 <code>Z.MD5_*</code>），并包含 <code>binary/</code>、<code>convoy/</code>、<code>fp_compiler_test/</code>。</p>
         <p>构建强制使用 CodeBuilder 工具目录 <code>ZNetV2_ReplaceCode</code> 的替换版 <code>Z.Define.inc</code> 与 <code>Z.Net.PhysicsIO.pas</code> 统一门面：旧接口开关在发布树中为 0，<code>TPhysicsServer / TPhysicsClient</code> 固定别名到 <code>TZNet_Server_FP_CrossSocket / TZNet_Client_FP_CrossSocket</code>。</p>
-        <div class="en-box"><strong>English overview:</strong> ZNetV2 is the second-generation pure-Pascal networking and distributed application kernel: Z.Net protocol layer, C4 cluster framework, ZDB2 database and FS3 filesystem, all on the single CrossSocket-FPC interface (IOCP on Windows, epoll on Linux, kqueue on BSD/macOS). Legacy ICS/ICS9/DIOCP/Indy/Synapse interfaces are deprecated. Dual Delphi and FPC/Lazarus support, 112 demo projects, 10 systematic docs, MIT licensed.</div>
+        <div class="en-box"><strong>English overview:</strong> ZNetV2 is the second-generation pure-Pascal networking and distributed application kernel: Z.Net protocol layer, C4 cluster framework, ZDB2 database and FS3 filesystem, all on the single CrossSocket-FPC interface (IOCP on Windows, epoll on Linux, kqueue on BSD/macOS). Legacy ICS/ICS9/DIOCP/Indy/Synapse interfaces are deprecated. Dual Delphi and FPC/Lazarus support, 112 demo projects per toolchain (Delphi + Lazarus), 10 systematic docs, MIT licensed.</div>
       </article>
 
       <section class="content-card" aria-labelledby="caps-title">
@@ -95,7 +95,7 @@ end;</code></pre>
     <aside>
       <section class="side-card" aria-labelledby="facts-title">
         <h2 id="facts-title">关键信息</h2>
-        <dl class="fact-list"><div><dt>版本</dt><dd>v1.0.0（2026-12-20）</dd></div><div><dt>代码许可</dt><dd>MIT（Copyright © 2026 老张）</dd></div><div><dt>源码形态</dt><dd><code>source/</code> 279 文件 + <code>source/sec/</code> 265 文件</dd></div><div><dt>网络接口</dt><dd>CrossSocket-FPC（唯一）</dd></div><div><dt>示例工程</dt><dd>112 个（Delphi + Lazarus，1,039 个文件）</dd></div><div><dt>系统性文档</dt><dd>10 篇（<code>docs/</code>）</dd></div><div><dt>验证工具链</dt><dd>FPC 3.2.2；Delphi 37.0；Lazarus lazbuild</dd></div><div><dt>验证结果</dt><dd>主库 267,863 行、副库 255,543 行通过；Delphi HelloServer 通过；Lazarus 96/96 + 16/16 通过</dd></div></dl>
+        <dl class="fact-list"><div><dt>版本</dt><dd>v1.0.0（2026-12-20）</dd></div><div><dt>代码许可</dt><dd>MIT（Copyright © 2026 老张）</dd></div><div><dt>源码形态</dt><dd><code>source/</code> 279 文件 + <code>source/sec/</code> 265 文件</dd></div><div><dt>网络接口</dt><dd>CrossSocket-FPC（唯一）</dd></div><div><dt>示例工程</dt><dd>112 个 × 双工具链（共 224 个工程文件）</dd></div><div><dt>系统性文档</dt><dd>10 篇（<code>docs/</code>）</dd></div><div><dt>验证工具链</dt><dd>FPC 3.2.2；Delphi 37.0；Lazarus lazbuild</dd></div><div><dt>验证结果</dt><dd>主库 267,863 行、副库 255,543 行通过；Delphi HelloServer 通过；Lazarus 96/96 + 16/16 通过</dd></div></dl>
       </section>
       <section class="side-card" style="margin-top:18px" aria-labelledby="links-title">
         <h2 id="links-title">仓库与文档</h2>

@@ -7,7 +7,7 @@ Author: 老张 (https://github.com/PassByYou888)
 
 ## Project pages
 
-- [ZNetV2 — 纯 Pascal 网络与分布式应用内核（CrossSocket-FPC 单接口）](https://passbyyou888.github.io/znetv2.html): ZNetV2 是 Z 系第二代纯 Pascal 网络与分布式应用内核，整合 Z.Net 协议层、C4 集群框架、ZDB2 大数据库与 FS3 文件系统；唯一网络接口为 CrossSocket-FPC（Windows IOCP、Linux epoll、BSD/macOS kqueue），ICS/ICS9/DIOCP/Indy/Synapse 与旧 CrossSocket 接口全部废弃。含 112 个 Delphi/Lazarus 示例工程与 10 篇系统性文档，MIT 许可。
+- [ZNetV2 — 纯 Pascal 网络与分布式应用内核（CrossSocket-FPC 单接口）](https://passbyyou888.github.io/znetv2.html): ZNetV2 是 Z 系第二代纯 Pascal 网络与分布式应用内核，整合 Z.Net 协议层、C4 集群框架、ZDB2 大数据库与 FS3 文件系统；唯一网络接口为 CrossSocket-FPC（Windows IOCP、Linux epoll、BSD/macOS kqueue），ICS/ICS9/DIOCP/Indy/Synapse 与旧 CrossSocket 接口全部废弃。含 112 个示例工程（Delphi/Lazarus 各一套） × Delphi/Lazarus（共 224 个工程文件）与 10 篇系统性文档，MIT 许可。
   - Repository: https://github.com/PassByYou888/zNetV2
   - Release: https://github.com/PassByYou888/zNetV2/releases/tag/v1.0.0
   - Documentation: https://github.com/PassByYou888/zNetV2/blob/main/docs/README.md
