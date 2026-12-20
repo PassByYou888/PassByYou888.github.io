@@ -1,6 +1,6 @@
 # Z Libraries
 
-> Public index for pure-Pascal open-source libraries by 老张: Z-MP3, Z-FLAC, Z-Opus, Z-AAC audio codec libraries, ZNetV2, a pure-Pascal networking and distributed application kernel built on the single CrossSocket-FPC interface, and Z-NLP, a pure Object Pascal toolkit for Chinese natural language processing and GBK text handling. FPC/Lazarus and Delphi compatible.
+> Public index for pure-Pascal open-source libraries by 老张: Z-MP3, Z-FLAC, Z-Opus, Z-AAC audio codec libraries, ZNetV2, a pure-Pascal networking and distributed application kernel built on the single CrossSocket-FPC interface, Z-NLP, a pure Object Pascal toolkit for Chinese natural language processing and GBK text handling, and zGameWare, a pure Object Pascal game engine and multimedia stack (render engine with UI, Chart, CVTool, H.264/H.265, MP3/AAC/FLAC/Opus, MiniAudio, BASS, Nav, RULE; 445 demos). FPC/Lazarus and Delphi compatible.
 
 Site: https://passbyyou888.github.io/
 Author: 老张 (https://github.com/PassByYou888)
@@ -32,9 +32,17 @@ Author: 老张 (https://github.com/PassByYou888)
   - Repository: https://github.com/PassByYou888/Z-AAC
   - LLM index: https://github.com/PassByYou888/Z-AAC/blob/main/llms.txt
 
+- [zGameWare — 纯 Object Pascal 游戏引擎与多媒体技术栈](https://passbyyou888.github.io/gameware.html): zGameWare 是纯 Object Pascal 的游戏引擎与多媒体技术栈：渲染引擎（AGG 矢量光栅 + 自研 DrawEngine + 内置 UI 体系 + OpenGL/FMX/VCL/LCL 接口）、Chart 图表与 ScriptChart 脚本、60 单元 CVTool 计算机视觉工具箱、H.264/H.265 视频编解码、MP3/AAC/FLAC/Opus 音频编解码、MiniAudio 音频引擎、BASS 可选后端、Nav 寻路与编队、RULE 游戏规则引擎。522 个 GW.* 单元、445 台演示工程（Delphi 203 + Lazarus 242）、91 张实拍截图；Delphi 37 与 FPC 3.2.2 / Lazarus 4.8 双编译器全量编译全绿，GPL-3.0-or-later。
+  - Repository: https://github.com/PassByYou888/zGameWare
+  - Release: https://github.com/PassByYou888/zGameWare/releases/tag/v2.0.0
+  - Documentation: https://github.com/PassByYou888/zGameWare/blob/master/docs/README.md
+  - LLM index: https://github.com/PassByYou888/zGameWare/blob/master/llms.txt
+  - Third-party notices: https://github.com/PassByYou888/zGameWare/blob/master/THIRD_PARTY_NOTICES.md
+
 ## Notes
 
 - Each project is an independent source-copyable library; see the repository README, docs and LICENSE for authoritative details.
 - ZNetV2 deliberately exposes exactly one network interface: CrossSocket-FPC. Legacy ICS, ICS9, DIOCP, Indy, Synapse and old CrossSocket interfaces are deprecated.
 - Z-NLP is not an LLM and not a deep-learning framework: it is deterministic dictionaries + statistics + rules. Verified on Windows x64 with FPC 3.2.2 / Lazarus 4.8 (89/89 demo desks built, 516/517 self-test checks passed); Delphi, Linux and macOS were not tested in v1.0.0.
+- zGameWare is licensed GPL-3.0-or-later; its BASS binaries are proprietary and optional, codec standards involve patent pools, and its demos were compile-verified on Windows x64 with Delphi 37 and FPC 3.2.2 / Lazarus 4.8 (203/203 and 242/242 projects built; not run one by one). See the repository README and THIRD_PARTY_NOTICES before use.
 - This site is a discovery index. It does not replace repository documentation, source code, verification notes or license terms.
