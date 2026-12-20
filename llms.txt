@@ -1,12 +1,17 @@
-# Z Audio Libraries
+# Z Libraries
 
-> Public index for four standalone pure-Pascal audio codec libraries: Z-MP3, Z-FLAC, Z-Opus and Z-AAC. Zero external dependencies; FPC/Lazarus and Delphi compatible.
+> Public index for pure-Pascal open-source libraries by 老张: Z-MP3, Z-FLAC, Z-Opus, Z-AAC audio codec libraries and ZNetV2, a pure-Pascal networking and distributed application kernel built on the single CrossSocket-FPC interface. FPC/Lazarus and Delphi compatible.
 
 Site: https://passbyyou888.github.io/
 Author: 老张 (https://github.com/PassByYou888)
 
 ## Project pages
 
+- [ZNetV2 — 纯 Pascal 网络与分布式应用内核（CrossSocket-FPC 单接口）](https://passbyyou888.github.io/znetv2.html): ZNetV2 是 Z 系第二代纯 Pascal 网络与分布式应用内核，整合 Z.Net 协议层、C4 集群框架、ZDB2 大数据库与 FS3 文件系统；唯一网络接口为 CrossSocket-FPC（Windows IOCP、Linux epoll、BSD/macOS kqueue），ICS/ICS9/DIOCP/Indy/Synapse 与旧 CrossSocket 接口全部废弃。含 112 个 Delphi/Lazarus 示例工程与 10 篇系统性文档，MIT 许可。
+  - Repository: https://github.com/PassByYou888/zNetV2
+  - Release: https://github.com/PassByYou888/zNetV2/releases/tag/v1.0.0
+  - Documentation: https://github.com/PassByYou888/zNetV2/blob/main/docs/README.md
+  - Single-interface define: https://github.com/PassByYou888/zNetV2/blob/main/source/Z.Define.inc
 - [Z-MP3 — 纯 Pascal MP3 编解码库](https://passbyyou888.github.io/z-mp3.html): Z-MP3 是纯 Pascal 编写的独立 MP3 编解码库，支持 MPEG-1 Layer III 编码与解码、WAV 读写、ID3 跳过、Xing/LAME 无缝信息和定位，零外部依赖，兼容 FPC/Lazarus 与 Delphi，MIT 许可。
   - Repository: https://github.com/PassByYou888/Z-MP3
   - LLM index: https://github.com/PassByYou888/Z-MP3/blob/main/llms.txt
@@ -22,5 +27,6 @@ Author: 老张 (https://github.com/PassByYou888)
 
 ## Notes
 
-- Each project is an independent source-copyable library; see the repository README and LICENSE for authoritative details.
+- Each project is an independent source-copyable library; see the repository README, docs and LICENSE for authoritative details.
+- ZNetV2 deliberately exposes exactly one network interface: CrossSocket-FPC. Legacy ICS, ICS9, DIOCP, Indy, Synapse and old CrossSocket interfaces are deprecated.
 - This site is a discovery index. It does not replace repository documentation, source code, verification notes or license terms.
