@@ -1,12 +1,18 @@
 # Z Libraries
 
-> Public index for pure-Pascal open-source libraries by 老张: Z-MP3, Z-FLAC, Z-Opus, Z-AAC audio codec libraries and ZNetV2, a pure-Pascal networking and distributed application kernel built on the single CrossSocket-FPC interface. FPC/Lazarus and Delphi compatible.
+> Public index for pure-Pascal open-source libraries by 老张: Z-MP3, Z-FLAC, Z-Opus, Z-AAC audio codec libraries, ZNetV2, a pure-Pascal networking and distributed application kernel built on the single CrossSocket-FPC interface, and Z-NLP, a pure Object Pascal toolkit for Chinese natural language processing and GBK text handling. FPC/Lazarus and Delphi compatible.
 
 Site: https://passbyyou888.github.io/
 Author: 老张 (https://github.com/PassByYou888)
 
 ## Project pages
 
+- [Z-NLP — 纯 Object Pascal 中文自然语言处理 + GBK 工具箱](https://passbyyou888.github.io/znlp.html): Z-NLP 是纯 Object Pascal 的中文自然语言处理 + GBK 工具箱：中文分词、规范化与纠错、敏感信息掩码、TF-IDF 关键词抽取、抽取式摘要、词典情感打分、余弦相似度、全文检索、朴素贝叶斯分类、新词发现，Z.NLP.Parse.* 结构化解析套件（15 类原子实体、声明式模式、字段抽取、表格解析、规则归纳）与 GBK 拼音/简繁/大词典体系。30 个单元、89 个 Lazarus/FPC 演示台、8 个命令行工具、自带词表与语料；离线、无外部 DLL、结果可复现，MIT 许可。
+  - Repository: https://github.com/PassByYou888/Z-NLP
+  - Release: https://github.com/PassByYou888/Z-NLP/releases/tag/v1.0.0
+  - Documentation: https://github.com/PassByYou888/Z-NLP/blob/main/docs/README.md
+  - LLM index: https://github.com/PassByYou888/Z-NLP/blob/main/llms.txt
+  - Third-party notices: https://github.com/PassByYou888/Z-NLP/blob/main/THIRD_PARTY_NOTICES.md
 - [ZNetV2 — 纯 Pascal 网络与分布式应用内核（CrossSocket-FPC 单接口）](https://passbyyou888.github.io/znetv2.html): ZNetV2 是 Z 系第二代纯 Pascal 网络与分布式应用内核，整合 Z.Net 协议层、C4 集群框架、ZDB2 大数据库与 FS3 文件系统；唯一网络接口为 CrossSocket-FPC（Windows IOCP、Linux epoll、BSD/macOS kqueue），ICS/ICS9/DIOCP/Indy/Synapse 与旧 CrossSocket 接口全部废弃。含 112 个示例工程（Delphi/Lazarus 各一套，共 224 个工程文件）与 10 篇系统性文档，MIT 许可。
   - Repository: https://github.com/PassByYou888/zNetV2
   - Release: https://github.com/PassByYou888/zNetV2/releases/tag/v1.0.0
@@ -30,4 +36,5 @@ Author: 老张 (https://github.com/PassByYou888)
 
 - Each project is an independent source-copyable library; see the repository README, docs and LICENSE for authoritative details.
 - ZNetV2 deliberately exposes exactly one network interface: CrossSocket-FPC. Legacy ICS, ICS9, DIOCP, Indy, Synapse and old CrossSocket interfaces are deprecated.
+- Z-NLP is not an LLM and not a deep-learning framework: it is deterministic dictionaries + statistics + rules. Verified on Windows x64 with FPC 3.2.2 / Lazarus 4.8 (89/89 demo desks built, 516/517 self-test checks passed); Delphi, Linux and macOS were not tested in v1.0.0.
 - This site is a discovery index. It does not replace repository documentation, source code, verification notes or license terms.

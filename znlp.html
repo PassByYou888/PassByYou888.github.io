@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Z-NLP — 纯 Object Pascal 中文自然语言处理 + GBK 工具箱 | Z Libraries</title>
+  <meta name="description" content="Z-NLP 是纯 Object Pascal（FPC 3.2.2 / Lazarus 4.8 实测）的中文自然语言处理工具箱：中文分词、规范化与纠错、敏感信息掩码、关键词、摘要、情感、相似度、检索、朴素贝叶斯分类、新词发现、Z.NLP.Parse 结构化解析套件与 GBK 拼音/简繁体系；离线、无外部 DLL，30 个单元、89 个 Lazarus 演示台，MIT 许可。">
+  <meta name="keywords" content="Z-NLP, 中文分词, 自然语言处理, NLP, Object Pascal, Pascal, Delphi, FPC, Lazarus, Free Pascal, Z.NLP.Parse, 关键词抽取, 文本摘要, 情感分析, 朴素贝叶斯, 文本分类, 新词发现, 敏感信息掩码, GBK, 拼音, 简繁转换, 实体抽取, 表格解析, Z 体系, 开源">
+  <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
+  <link rel="canonical" href="https://passbyyou888.github.io/znlp.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:site_name" content="Z Libraries">
+  <meta property="og:title" content="Z-NLP — 纯 Object Pascal 中文自然语言处理 + GBK 工具箱">
+  <meta property="og:description" content="Z-NLP 用词典 + 统计 + 规则把中文文本变成可计算的结构化结果：分词、关键词、摘要、情感、相似度、检索、贝叶斯分类、新词发现、Z.NLP.Parse 结构化解析与 GBK 体系。30 个单元、89 个 Lazarus 演示台、词表语料自带，离线无外部 DLL。">
+  <meta property="og:url" content="https://passbyyou888.github.io/znlp.html">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Z-NLP — 纯 Object Pascal 中文自然语言处理 + GBK 工具箱">
+  <meta name="twitter:description" content="纯 Object Pascal 的中文 NLP + GBK 工具箱：分词、关键词、摘要、情感、相似度、检索、贝叶斯分类、Z.NLP.Parse 解析套件；30 个单元、89 个 Lazarus 演示台，MIT 许可。">
+  <link rel="stylesheet" href="style.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"Z-NLP","alternateName":"Z.NLP / ZNLP","description":"Z-NLP 是纯 Object Pascal 的中文自然语言处理 + GBK 工具箱：中文分词、规范化与纠错、敏感信息掩码、关键词抽取、抽取式摘要、词典情感打分、余弦相似度、全文检索、朴素贝叶斯分类、新词发现，Z.NLP.Parse.* 解析套件（15 类原子实体、声明式模式、字段抽取、表格解析、规则归纳），以及 GBK 拼音/简繁/大词典体系。30 个单元、89 个 Lazarus/FPC 演示台、8 个命令行工具、自带词表与语料；离线、无外部 DLL、结果可复现。","url":"https://passbyyou888.github.io/znlp.html","codeRepository":"https://github.com/PassByYou888/Z-NLP","programmingLanguage":"Object Pascal","runtimePlatform":["Windows","Free Pascal 3.2.2","Lazarus 4.8","Delphi"],"version":"1.0.0","author":{"@type":"Person","name":"老张","url":"https://github.com/PassByYou888"},"isPartOf":{"@type":"WebSite","name":"Z Libraries","url":"https://passbyyou888.github.io/"},"keywords":"Z-NLP, Pascal, Delphi, FPC, Lazarus, Chinese NLP, tokenizer, TF-IDF, Naive Bayes, sentiment, summarization, information extraction, GBK, pinyin, MIT","license":"https://github.com/PassByYou888/Z-NLP/blob/main/LICENSE"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Z Libraries","item":"https://passbyyou888.github.io/"},{"@type":"ListItem","position":2,"name":"Z-NLP","item":"https://passbyyou888.github.io/znlp.html"}]}</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html" aria-label="Z Libraries 首页">
+      <span class="brand-mark" aria-hidden="true">Z</span>
+      <span>Z Libraries</span>
+    </a>
+    <nav class="nav" aria-label="主导航">
+      <a href="index.html">全部项目</a>
+      <a href="z-mp3.html">Z-MP3</a><a href="z-flac.html">Z-FLAC</a><a href="z-opus.html">Z-Opus</a><a href="z-aac.html">Z-AAC</a><a href="znetv2.html">ZNetV2</a><a href="znlp.html">Z-NLP</a>
+      <a href="https://github.com/PassByYou888" rel="noopener">GitHub ↗</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <div class="wrap breadcrumbs" aria-label="面包屑"><a href="index.html">Z Libraries</a> / Z-NLP</div>
+  <section class="project-hero">
+    <div class="wrap">
+      <h1>Z-NLP</h1>
+      <p class="project-sub">纯 Object Pascal 中文自然语言处理 + GBK 工具箱</p>
+      <p class="lead">Z-NLP 把一段中文文本变成可计算的结构化结果：中文分词、规范化与纠错、敏感信息掩码、关键词抽取、抽取式摘要、情感打分、余弦相似度、全文检索、朴素贝叶斯分类、新词发现，外加把文本读成“实体 / 字段 / 表格 / 规则”的 <code>Z.NLP.Parse.*</code> 解析套件，以及 GBK 拼音 / 简繁 / 大词典体系。没有大模型、没有 GPU、不依赖 C 库或外部 DLL——词典 + 统计 + 规则，离线、可嵌入、可解释、结果可复现。MIT 许可。</p>
+      <div class="meta-row"><span class="pill green">MIT</span><span class="pill blue">离线 · 零外部 DLL</span><span class="pill amber">FPC / Lazarus（Delphi 语法模式）</span><span class="pill ">89 个演示台</span></div>
+    </div>
+  </section>
+
+  <div class="wrap project-layout">
+    <div>
+      <article class="content-card">
+        <h2>项目概述</h2>
+        <p>Z-NLP 面向“把中文文本变成可计算的结构化结果”这一类工程问题，适合需要离线、可嵌入、可解释、结果可复现的桌面或服务端 Delphi / Lazarus 程序。发布树共 740 个文件、约 105 MB：<code>src/</code> 30 个单元（25 个 <code>Z.NLP.*</code>，其中含 <code>Z.NLP.Parse.*</code> 解析套件 8 个；4 个 <code>Z.GBK*</code> 与 <code>Z.FastGBK</code>）；<code>dep/</code> 是编译期最小传递闭包（40 个 <code>.pas</code> + 48 个 <code>.inc</code> + 2 个 <code>.obj</code>）；<code>demo/</code> 含 89 个 Lazarus/FPC 演示台（<code>_501</code>–<code>_589</code>）、公共演示套件、<code>pmmake.pms</code> 构建脚本与 9 张实跑截图；<code>tools/</code> 是 8 个上游命令行词表/语料构建工具；<code>nlp_data/</code> 自带可直接运行的词表与演示语料；<code>GBK/</code> 提供 16 个 GBK <code>*.BuildIn</code> 字典。</p>
+        <p>本次发布按 Z 系开源流程由 CodeBuilder 配置导出，经 PascalMake 生成工程并全量编译 89/89 通过；PascalUnitRewriteTool 本轮未改名（保持 <code>Z.NLP.*</code> / <code>Z.GBK.*</code> / <code>Z.*</code> 原名），用空规则模型做身份运行后二次全量重建 89/89 通过。构建与实测原始记录公开在仓库 <code>source-data/</code>。</p>
+        <div class="en-box"><strong>English overview:</strong> Z-NLP is a pure Object Pascal toolkit for Chinese natural language processing and GBK text handling: tokenization, normalization, typo correction, sensitive-data masking, TF-IDF keyword extraction, extractive summarization, lexicon-based sentiment scoring, cosine similarity, full-text search, Naive Bayes classification, new-word discovery, the <code>Z.NLP.Parse.*</code> suite (15 atom types, declarative patterns, per-field schemas, pasted-table parsing, rule induction) and a GBK pinyin / traditional-simplified / big-dictionary stack. No LLM, no GPU, no C libraries or external DLLs. 30 units, 89 Lazarus/FPC demo desks, 8 command-line tools, bundled lexicons and demo corpora; offline and reproducible, MIT licensed.</div>
+      </article>
+
+      <section class="content-card" aria-labelledby="caps-title">
+        <h2 id="caps-title">核心能力</h2>
+        <ul class="clean"><li><strong>字词基础：</strong><code>Z.NLP.Tokenizer</code>（词典 + 统计 + 新词回退的中文分词）、<code>Z.NLP.Normalize</code>（全半角、空白、不可见字符规范化）、<code>Z.NLP.Correct</code>（上下文约束的错别字/混淆字纠正）、<code>Z.NLP.Mask</code>（手机号、证件号、邮箱、车牌等敏感信息掩码）。</li><li><strong>统计与模型：</strong><code>Z.NLP.Keyword</code>（TF-IDF / 权重表关键词）、<code>Z.NLP.Summary</code>（句子级抽取式摘要）、<code>Z.NLP.Sentiment</code>（词典驱动情感打分与极性）、<code>Z.NLP.Vector</code>（稀疏词项向量与余弦相似度）、<code>Z.NLP.Bayes</code>（朴素贝叶斯分类）、<code>Z.NLP.Search</code>（精确文本检索）、<code>Z.NLP.Extract</code>、<code>Z.NLP.NewWord</code>（候选新词发现）。</li><li><strong>解析套件 <code>Z.NLP.Parse.*</code>：</strong>位置锚定的 15 类原子实体（日期、时间、金额、百分比、数量、时长、区间、电话、证件号、单号、邮箱、URL 等）及规范化值、词元感知候选与重叠消解、声明式模式语言、按字段规则抽取、粘贴表格文本转行列、从少量正反例归纳规则/模式。</li><li><strong>语料、打包与门面：</strong><code>Z.NLP.Corpus</code> 语料与词表读写、<code>Z.NLP.Tables</code> 类型化表容器、<code>Z.NLP.DataPack</code> 带校验的 zlib 单文件数据包、<code>Z.NLP.Env</code> 数据根自动定位、<code>Z.NLP.Pipeline</code> 一站式门面（分词 → 关键词 → 情感 → 相似 → 分类）。</li><li><strong>GBK 体系：</strong><code>Z.GBK</code>、<code>Z.FastGBK</code>、<code>Z.GBKBig</code>、<code>Z.GBKVec</code>、<code>Z.GBKMediaCenter</code>：GBK 拼音编码、简繁/港繁转换、BigKey/BigWord 大词典、GBK 向量查询与媒体词库。</li></ul>
+      </section>
+
+      <section class="content-card" aria-labelledby="quick-title">
+        <h2 id="quick-title">快速开始</h2>
+        <p>把 <code>src/</code> 与 <code>dep/</code> 加入单元搜索路径（FPC：<code>-Fu&lt;仓库&gt;\src -Fu&lt;仓库&gt;\dep -Fi&lt;仓库&gt;\src -Fi&lt;仓库&gt;\dep</code>；Lazarus：<code>OtherUnitFiles</code>；Delphi：<code>-U</code>）。最小控制台示例：</p>
+        <pre><code>program znlp_hello;
+{$MODE DELPHI}
+{$CODEPAGE UTF8}
+uses SysUtils, Z.Core, Z.PascalStrings, Z.UPascalStrings, Z.NLP.Pipeline;
+
+var
+  P: TNLP_Pipeline;
+begin
+  P := TNLP_Pipeline.Create;
+  try
+    if P.Init_ = 0 then Halt(1);              // 空参数 = 用 Z.NLP.Env 自动向上寻找 nlp_data\
+    WriteLn('ready=', P.Ready_);
+    WriteLn('tokens=', string(P.TokenizeText_('自然语言处理让中文文本变成结构化数据')));
+    WriteLn('polarity=', string(P.Polarity_('这家店的服务很好，环境也不错')));
+    WriteLn('score=', P.Score_('这家店的服务很好，环境也不错'));
+  finally
+    P.Free;
+  end;
+end.</code></pre>
+        <p>本机实测输出：<code>ready=TRUE</code>、<code>tokens=自然语言处理 中文 文本 结构化 数据</code>、<code>polarity=positive</code>。<code>demo/pmmake.pms</code> 是 PascalMake 构建脚本：<code>pmmake demo\pmmake.pms</code> 生成/校正 89 个 <code>.lpi</code>，<code>pmmake --build-tree=demo --jobs=8 --mode=Release</code> 并行构建全部演示台；首次运行前把 <code>GBK\</code> 复制到 <code>demo\Binary\GBK</code>，任选一台加 <code>--selftest</code> 自检。</p>
+      </section>
+
+      <section class="content-card" aria-labelledby="fit-title">
+        <h2 id="fit-title">适用场景与边界</h2>
+        <div class="two-col">
+          <div class="mini-panel"><h3>适合使用</h3><ul class="clean"><li>文本分析台：中文分词、停用词过滤、关键词抽取、抽取式摘要、句级/篇级情感打分、两段文本余弦相似度、全文检索。</li><li>文本清洗与治理：全半角/空白规范化、错别字纠正、敏感信息掩码、去重、新词发现。</li><li>结构化抽取：工单、合同、简历、公文、报价单等读成字段表；粘贴表格转行列；从少量示例归纳抽取规则。</li><li>分类与标签：朴素贝叶斯文本分类（可叠加领域词表先验）、领域/行业标签映射；把词表/语料/资源打包为单文件分发。</li><li>需要 GBK 拼音编码、简繁/港繁转换、GBK 大词典与媒体词库的桌面或服务端程序。</li></ul></div>
+          <div class="mini-panel"><h3>边界与限制</h3><ul class="clean"><li>不是大语言模型，不做生成、问答推理或开放域对话；也不是深度学习训练框架（没有词向量训练、没有 Transformer）。</li><li>情感、分类、摘要的质量取决于词表与语料；仓库自带的是演示级数据，不是为生产精度调优的行业语料库。</li><li>本轮只在 Windows x64 + FPC 3.2.2 + Lazarus 4.8 实测编译 89 个演示台；Delphi（Win32/Win64）、Linux、macOS 未实测，未提供 <code>.dproj</code>。</li><li>自检 9 台共 517 项检查 516 项通过：<code>_530_NLP_ResumeDesk</code> 为 56/57，唯一失败项是演示自检把默认语料文件名硬编码断言为 exe 旁文件，而演示按设计回退到 <code>nlp_data\corpus\resume_demo\resumes.txt</code>（未改动演示源码）。</li><li>母体 Delphi VCL 演示盘、约 506 MB 原始下载语料与约 295 MB <code>Dict\</code> 大词典未收入本仓库；第三方来源见仓库 <code>THIRD_PARTY_NOTICES.md</code>。</li></ul></div>
+        </div>
+      </section>
+
+      <section class="content-card" aria-labelledby="kw-title">
+        <h2 id="kw-title">技术关键词</h2>
+        <p>以下关键词对应项目的处理能力、模块范围、目标编译器与生态标签。</p>
+        <div class="pill-row keywords"><span class="pill">Z-NLP</span><span class="pill">中文分词</span><span class="pill">自然语言处理</span><span class="pill">NLP</span><span class="pill">Pascal</span><span class="pill">Object Pascal</span><span class="pill">Delphi</span><span class="pill">FPC</span><span class="pill">Lazarus</span><span class="pill">Free Pascal</span><span class="pill">TF-IDF</span><span class="pill">关键词抽取</span><span class="pill">文本摘要</span><span class="pill">情感分析</span><span class="pill">朴素贝叶斯</span><span class="pill">文本分类</span><span class="pill">新词发现</span><span class="pill">信息抽取</span><span class="pill">Z.NLP.Parse</span><span class="pill">GBK</span><span class="pill">拼音</span><span class="pill">简繁转换</span><span class="pill">MIT</span><span class="pill">Z 体系</span></div>
+      </section>
+    </div>
+
+    <aside>
+      <section class="side-card" aria-labelledby="facts-title">
+        <h2 id="facts-title">关键信息</h2>
+        <dl class="fact-list"><div><dt>版本</dt><dd>v1.0.0（2026-12-20）</dd></div><div><dt>代码许可</dt><dd>MIT（Copyright © 2026 老张）</dd></div><div><dt>发布树</dt><dd>740 个文件，约 105 MB</dd></div><div><dt>核心单元</dt><dd>30 个（<code>src/</code> 34 文件，约 20,608 行）</dd></div><div><dt>依赖闭包</dt><dd><code>dep/</code> 40 <code>.pas</code> + 48 <code>.inc</code> + 2 <code>.obj</code></dd></div><div><dt>演示台</dt><dd>89 个 Lazarus/FPC（<code>_501</code>–<code>_589</code>）+ 9 张截图</dd></div><div><dt>命令行工具</dt><dd>8 个（<code>tools/</code>）</dd></div><div><dt>运行数据</dt><dd><code>nlp_data/</code> 词表 18 + 语料 84；<code>GBK/</code> 16 个字典</dd></div><div><dt>验证工具链</dt><dd>FPC 3.2.2 + Lazarus 4.8（Windows x64）</dd></div><div><dt>验证结果</dt><dd>89/89 演示台编译通过；9 台自检 516/517 项通过；8/8 工具试编通过</dd></div></dl>
+      </section>
+      <section class="side-card" style="margin-top:18px" aria-labelledby="links-title">
+        <h2 id="links-title">仓库与文档</h2>
+        <div class="link-list"><a href="https://github.com/PassByYou888/Z-NLP" rel="noopener"><span>GitHub 仓库</span><span>↗</span></a>
+        <a href="https://github.com/PassByYou888/Z-NLP/releases/tag/v1.0.0" rel="noopener"><span>Release v1.0.0</span><span>↗</span></a>
+        <a href="https://github.com/PassByYou888/Z-NLP/blob/main/README.md" rel="noopener"><span>README 中文</span><span>↗</span></a>
+        <a href="https://github.com/PassByYou888/Z-NLP/blob/main/README_en.md" rel="noopener"><span>README English</span><span>↗</span></a>
+        <a href="https://github.com/PassByYou888/Z-NLP/blob/main/llms.txt" rel="noopener"><span>llms.txt 索引</span><span>↗</span></a>
+        <a href="https://github.com/PassByYou888/Z-NLP/blob/main/docs/README.md" rel="noopener"><span>docs 文档</span><span>↗</span></a>
+        <a href="https://github.com/PassByYou888/Z-NLP/blob/main/THIRD_PARTY_NOTICES.md" rel="noopener"><span>THIRD_PARTY_NOTICES</span><span>↗</span></a>
+        <a href="https://github.com/PassByYou888/Z-NLP/blob/main/LICENSE" rel="noopener"><span>LICENSE</span><span>↗</span></a></div>
+      </section>
+      <section class="side-card" style="margin-top:18px" aria-labelledby="related-title">
+        <h2 id="related-title">同站项目</h2>
+        <div class="link-list"><a href="znetv2.html"><span>ZNetV2 · 纯 Pascal 网络与分布式应用内核</span><span>→</span></a><a href="z-mp3.html"><span>Z-MP3 · 纯 Pascal MP3 编解码库</span><span>→</span></a><a href="z-flac.html"><span>Z-FLAC · 纯 Pascal 原生 FLAC 无损编解码库</span><span>→</span></a><a href="z-opus.html"><span>Z-Opus · 纯 Pascal CELT-only Opus 与 Ogg Opus 库</span><span>→</span></a><a href="z-aac.html"><span>Z-AAC · 纯 Pascal AAC-LC 编解码库</span><span>→</span></a></div>
+      </section>
+    </aside>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>© 2026 老张 · Z Libraries 公开索引站 · 最新内容以各 GitHub 仓库为准</div>
+    <div class="footer-links">
+      <a href="index.html">首页</a>
+      <a href="sitemap.xml">Sitemap</a>
+      <a href="llms.txt">llms.txt</a>
+      <a href="https://github.com/PassByYou888/PassByYou888.github.io" rel="noopener">站点源码</a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
