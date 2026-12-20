@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>zGameWare — 纯 Object Pascal 游戏引擎与多媒体技术栈 | Z Libraries</title>
+  <meta name="description" content="zGameWare 是纯 Object Pascal 的游戏引擎与多媒体技术栈：渲染引擎（AGG 光栅 + DrawEngine + 内置 UI 体系）、Chart 图表与 ScriptChart 脚本、CVTool 计算机视觉工具箱、H.264/H.265 编解码、MP3/AAC/FLAC/Opus 音频编解码、MiniAudio 引擎、BASS 后端、Nav 寻路与 RULE 规则引擎；522 个 GW.* 单元、445 台演示工程（Delphi 203 + Lazarus 242）双编译器全绿，91 张实拍截图，GPL-3.0-or-later。">
+  <meta name="keywords" content="zGameWare, 游戏引擎, Game Engine, Object Pascal, Pascal, Delphi, FPC, Lazarus, Free Pascal, 渲染引擎, DrawEngine, AGG, UI 体系, Chart, 图表, ScriptChart, CVTool, 计算机视觉, OpenCV 风格, H.264, H.265, HEVC, MP3, AAC, FLAC, Opus, 音频编解码, MiniAudio, BASS, OpenGL, FMX, VCL, LCL, 寻路, A* 寻路, 流场, 队形, RULE, 游戏规则引擎, Z 体系, 开源, GPL">
+  <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
+  <link rel="canonical" href="https://passbyyou888.github.io/gameware.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:site_name" content="Z Libraries">
+  <meta property="og:title" content="zGameWare — 纯 Object Pascal 游戏引擎与多媒体技术栈">
+  <meta property="og:description" content="zGameWare 把渲染引擎与 UI、Chart 图表、CVTool 视觉工具箱、H.264/H.265、MP3/AAC/FLAC/Opus、MiniAudio、BASS、OpenGL/FMX/VCL/LCL 接口、Nav 寻路与 RULE 规则引擎装进同一棵纯 Pascal 源码树：522 个 GW.* 单元、445 台演示工程双编译器全绿、91 张实拍截图。">
+  <meta property="og:url" content="https://passbyyou888.github.io/gameware.html">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="zGameWare — 纯 Object Pascal 游戏引擎与多媒体技术栈">
+  <meta name="twitter:description" content="纯 Object Pascal 游戏引擎与多媒体栈：渲染引擎+UI、Chart、CVTool、H.264/H.265、MP3/AAC/FLAC/Opus、MiniAudio、BASS、寻路、规则引擎；445 台 demo，GPL-3.0-or-later。">
+  <link rel="stylesheet" href="style.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"zGameWare","alternateName":"zGameWare / GW.*","description":"zGameWare 是纯 Object Pascal 的游戏引擎与多媒体技术栈：渲染引擎（AGG 光栅 + 自研 DrawEngine + 内置 UI 体系）、Chart 图表与 ScriptChart 脚本、CVTool 计算机视觉工具箱（60 个单元）、H.264/H.265 视频编解码、MP3/AAC/FLAC/Opus 音频编解码、MiniAudio 音频引擎、BASS 可选后端、OpenGL/FMX/VCL/LCL 渲染接口、Nav 寻路与编队、RULE 游戏规则引擎；src/ 553 个文件（522 个 GW.* 单元/include）、dep/ 97 个共享 Z 底座文件、demos/ 445 台演示工程（Delphi 203 + Lazarus 242）、91 张实拍截图。Delphi 37 与 FPC 3.2.2 / Lazarus 4.8 双编译器全量编译全绿。GPL-3.0-or-later。","url":"https://passbyyou888.github.io/gameware.html","codeRepository":"https://github.com/PassByYou888/zGameWare","programmingLanguage":"Object Pascal","runtimePlatform":["Windows x64","Delphi 37","Free Pascal 3.2.2","Lazarus 4.8"],"version":"2.0.0","author":{"@type":"Person","name":"老张","url":"https://github.com/PassByYou888"},"isPartOf":{"@type":"WebSite","name":"Z Libraries","url":"https://passbyyou888.github.io/"},"keywords":"zGameWare, Pascal, Delphi, FPC, Lazarus, game engine, render engine, DrawEngine, AGG, UI, Chart, ScriptChart, CVTool, computer vision, H.264, H.265, MP3, AAC, FLAC, Opus, MiniAudio, BASS, OpenGL, FMX, VCL, LCL, path finding, Nav, rule engine, RULE, GPL-3.0-or-later","license":"https://github.com/PassByYou888/zGameWare/blob/master/LICENSE"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Z Libraries","item":"https://passbyyou888.github.io/"},{"@type":"ListItem","position":2,"name":"zGameWare","item":"https://passbyyou888.github.io/gameware.html"}]}</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html" aria-label="Z Libraries 首页">
+      <span class="brand-mark" aria-hidden="true">Z</span>
+      <span>Z Libraries</span>
+    </a>
+    <nav class="nav" aria-label="主导航">
+      <a href="index.html">全部项目</a>
+      <a href="z-mp3.html">Z-MP3</a><a href="z-flac.html">Z-FLAC</a><a href="z-opus.html">Z-Opus</a><a href="z-aac.html">Z-AAC</a><a href="znetv2.html">ZNetV2</a><a href="znlp.html">Z-NLP</a><a href="gameware.html">zGameWare</a>
+      <a href="https://github.com/PassByYou888" rel="noopener">GitHub ↗</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <div class="wrap breadcrumbs" aria-label="面包屑"><a href="index.html">Z Libraries</a> / zGameWare</div>
+  <section class="project-hero">
+    <div class="wrap">
+      <h1>zGameWare</h1>
+      <p class="project-sub">纯 Object Pascal 游戏引擎与多媒体技术栈 · v2.0.0</p>
+      <p class="lead">zGameWare 把「做一款游戏 / 一个可视化工具 / 一个音视频小工具」需要的底层能力装进同一棵纯 Pascal 源码树：<strong>渲染引擎</strong>（AGG 矢量光栅 + 自研 DrawEngine + 内置 UI 体系 + OpenGL / FMX / VCL / LCL 接口）、<strong>Chart 图表</strong>与 ScriptChart 脚本、<strong>CVTool</strong> 计算机视觉工具箱、<strong>H.264 / H.265</strong> 视频编解码、<strong>MP3 / AAC / FLAC / Opus</strong> 音频编解码、<strong>MiniAudio</strong> 音频引擎与 <strong>BASS</strong> 可选后端、<strong>Nav</strong> 寻路与编队、<strong>RULE</strong> 游戏规则引擎。522 个 <code>GW.*</code> 单元、445 台演示工程在 Delphi 37 与 FPC 3.2.2 / Lazarus 4.8 上全量编译通过，附 91 张 demo 实拍截图。GPL-3.0-or-later。</p>
+      <div class="meta-row"><span class="pill green">GPL-3.0-or-later</span><span class="pill blue">Delphi 37 + FPC 3.2.2 / Lazarus 4.8</span><span class="pill amber">445 台演示工程</span><span class="pill">91 张实拍截图</span></div>
+    </div>
+  </section>
+
+  <div class="wrap project-layout">
+    <div>
+      <article class="content-card">
+        <h2>项目概述</h2>
+        <p>zGameWare 是把作者长期维护的 Z 系母体库中与游戏 / 图形 / 多媒体相关的全部能力提取、统一改名（<code>Z.*</code> → <code>GW.*</code>）、归集 demo 并经过两次全量编译验证后形成的独立开源仓库（v2.0.0，旧 2022 树保存在 tag <code>legacy-2022</code>）。发布树 <code>src/</code> 553 个文件（522 个 <code>GW.*</code> 单元/include，303,902 行 + 31 个 SIMD 汇编 / COFF / BASS / 字体资产）、<code>dep/</code> 97 个共享 Z 底座文件（148,910 行）、<code>demos/</code> 445 台工程（1,119 个代码文件 360,817 行 + 窗体 / 资源）与 91 张 q50 JPG 截图；<code>source-data/</code> 公开 CodeBuilder 导出配置与 PascalUnitRewriteTool 任务单 / 模型，<code>LICENSES/</code> 附第三方许可全文。</p>
+        <p>整理流水线：闭包扫描 → CodeBuilder 导出（653 文件）→ demo 归集（12 个 suite）→ PascalMake 生成 203 个 <code>.dproj</code> 与 242 个 <code>.lpi</code> 并全量编译 → PascalUnitRewriteTool 统一改名并重写全部 uses / include → 改名后再次全量编译（Delphi <strong>203/203</strong>、Lazarus <strong>242/242</strong>，并对 132,847 个编译产物做了自足性路径扫描）→ 逐文件英文提交 → 文档 / 截图 / 合规 / 发布。</p>
+        <div class="en-box"><strong>English overview:</strong> zGameWare is a pure Object Pascal game engine and multimedia stack for Delphi 37 and FPC 3.2.2 / Lazarus 4.8 (Windows x64). It bundles a CPU-rasterizing render engine with a built-in UI system and OpenGL / FMX / VCL / LCL interfaces, the Chart engine with ScriptChart, the 60-unit CVTool computer-vision toolbox, H.264 and H.265 codecs, pure-Pascal MP3 / AAC / FLAC / Opus codecs, the MiniAudio engine with an optional BASS backend, Nav path finding / flow fields / formations and the RULE game-rule engine. 522 GW.* units, 445 demo projects (203 Delphi + 242 Lazarus) building green on both compilers, 91 real screenshots, GPL-3.0-or-later.</div>
+      </article>
+
+      <section class="content-card" aria-labelledby="caps-title">
+        <h2 id="caps-title">核心模块</h2>
+        <ul class="clean">
+          <li><strong>渲染引擎 + UI 体系（<code>GW.DrawEngine.*</code>，73 个文件）：</strong>纯 CPU 光栅化的 2D/3D 即时绘制管线——场景节点、相机、粒子、3D 坐标、分形 / 光照 / 特效、H.264 / H.265 画面显示；内置 UI（Core / Window / Widgets / App / Anim / Combo / Image / List / Popup / Text / Theme / Types）；FMX、VCL 与 Lazarus LCL + OpenGL 三套呈现接口，不依赖 GPU 着色器。</li>
+          <li><strong>AGG 矢量光栅（<code>GW.Agg.*</code>，158 个文件）：</strong>AGG 2.4 / AggPasMod 抗锯齿矢量图形、路径布尔、渐变、图像滤镜、Affine 变换。</li>
+          <li><strong>光栅库与 CVTool（<code>GW.MemoryRaster.*</code>，110 个文件，其中 <code>CVTOOL.*</code> 60 个）：</strong>PNG / JPEG / JPEG-LS / WebP 编解码、形态学、位图字体、Y4M、运动估计；CVTool 覆盖阈值、滤波、边缘、形态学、连通域、轮廓、几何拟合、角点、SIFT / SURF / ORB / BRISK / FAST、Hough、模板匹配、光流、相机模型、单应、二维码 / 条码、KMeans、GrabCut、MSER、HOG、文档文本检测等。</li>
+          <li><strong>Chart 与 ScriptChart：</strong>折线、面积、柱 / 箱 / 蜡烛、饼、散点、直方图、热力、层次、ROC、误差棒、复合图、3D 实体 / 景深 / 曲面 / 投影、仪表盘；ScriptChart 用脚本声明图表与流程图并解析、布局、绘制。</li>
+          <li><strong>视频编解码：</strong><code>GW.h264.*</code>（35 个文件，Baseline 编解码 + Win64 SIMD）、<code>GW.h265.*</code>（19 个文件，帧内 IRAP 子集 8-bit 4:2:0，含 CABAC / 去块 / 变换 / 帧内预测 / SIMD）。</li>
+          <li><strong>音频全套：</strong><code>GW.MP3.*</code>、<code>GW.AAC.*</code>、<code>GW.FLAC.*</code>、<code>GW.Opus.*</code> 四个纯 Pascal 编解码器；<code>GW.MiniAudio.*</code>（36 个文件，miniaudio 0.11.26 的 Pascal 重写：设备 / 引擎 / 节点图 / 混音 / 空间化 / 重采样 / 六平台后端）；<code>GW.Sound.*</code> 统一门面，可切 MiniAudio 或 BASS 后端。</li>
+          <li><strong>寻路与编队（<code>GW.Nav.*</code>，7 个文件）：</strong>A* 寻路、流场、队形、群体、转向 pass、多边形导航网格、场景持久化。</li>
+          <li><strong>游戏规则引擎（<code>GW.RULE.*</code>，18 个文件）：</strong>World / Battle / Bio / BioAction / BioDM / CampRelation / Props 体系 / Spell 体系 / TileTerrain。</li>
+        </ul>
+      </section>
+
+      <section class="content-card" aria-labelledby="quick-title">
+        <h2 id="quick-title">快速开始</h2>
+        <p>把 <code>src/</code> 与 <code>dep/</code> 加入单元搜索路径即可（每个 <code>GW.*</code> 单元自引用 <code>{$I ..\dep\Z.Define.inc}</code>，无需手工配置）。典型引用：</p>
+        <pre><code>uses
+  GW.DrawEngine, GW.DrawEngine.UI.Window, GW.DrawEngine.Chart,
+  GW.MemoryRaster, GW.MemoryRaster.CVTOOL.Base,
+  GW.h264, GW.h265, GW.MP3, GW.AAC, GW.FLAC, GW.Opus,
+  GW.MiniAudio, GW.Sound, GW.Nav.PathFinding, GW.RULE.World;</code></pre>
+        <p>编译单台 demo：Delphi 37 打开 <code>demos/delphi/*/*.dproj</code> 或 <code>msbuild /p:Config=Release</code>；Lazarus 4.8 打开 <code>demos/lazarus/*/*.lpi</code> 或 <code>lazbuild</code>。整树构建（需要 Z-PasMake 的 <code>pmmake.exe</code>）：</p>
+        <pre><code>pmmake --build-tree=demos\delphi  --jobs=6 --mode=Release
+pmmake --build-tree=demos\lazarus --jobs=8 --mode=Release</code></pre>
+        <p>工程内搜索路径均为相对路径（<code>..\..\..\src;..\..\..\dep;..\Common</code>），仓库可放在任意目录；构建产物落在各 demo 的 <code>Temp/</code>、<code>Binary/</code>，已由 <code>.gitignore</code> 排除。截图与逐张说明见仓库 <code>README.md</code> / <code>README_en.md</code> 末尾图库与 <code>demos/screenshots/</code>。</p>
+      </section>
+
+      <section class="content-card" aria-labelledby="fit-title">
+        <h2 id="fit-title">适用场景、验证口径与边界</h2>
+        <div class="two-col">
+          <div class="mini-panel"><h3>适合使用</h3><ul class="clean"><li>纯 Pascal 的 2D/3D 可视化、图表与数据看板、图形实验工具。</li><li>做带窗口、列表、按钮、图表、图像显示的桌面应用（FMX / VCL / Lazarus LCL+OpenGL）。</li><li>图像处理与 CV 算法实验台：阈值、滤波、形态学、特征、匹配、光流、相机模型、二维码等。</li><li>音视频小工具：H.264 / H.265 编解码、MP3 / AAC / FLAC / Opus 编解码、MiniAudio 播放采集与混音。</li><li>游戏原型：Nav 寻路与队形 + RULE 规则引擎 + DrawEngine 渲染 + 音频，全部同一命名空间。</li></ul></div>
+          <div class="mini-panel"><h3>边界与限制（如实披露）</h3><ul class="clean"><li><strong>仅编译验证</strong>：Windows x64 上 Delphi 37 203/203、FPC 3.2.2 / Lazarus 4.8 242/242 全量编译通过；未逐台运行 demo，Linux / macOS 未实测（跨平台后端代码随源码提供）。</li><li>H.265 仅帧内 IRAP 子集（8-bit 4:2:0），不是完整 HEVC 编码器；CVTool 未做精度基准或与 OpenCV 的对照测试。</li><li>BASS 二进制（<code>bass32.dll</code>、<code>bass64.dll</code>、<code>libbass.*</code>）为 un4seen 专有软件，仅作可选后端，可删除后使用纯 Pascal 的 MiniAudio。</li><li>H.264 / H.265 / AAC / MP3 涉及独立于版权的专利池，GPL 不授予专利许可；内置位图字体原始许可未留档；详见仓库 <code>THIRD_PARTY_NOTICES.md</code> 与 README 合规自评清单。</li><li>未纳入：ZDB2 业务 DataSet 演示 42 台、Learn 机器学习实验台 12 台、Delphi 版 MP3_Demo 6 台，以及 2 个引用闭包外 <code>Z.Learn</code> 的悬空单元（<code>Chart.Learn</code>、<code>Chart.ScriptBoard</code>）。</li></ul></div>
+        </div>
+      </section>
+
+      <section class="content-card" aria-labelledby="kw-title">
+        <h2 id="kw-title">技术关键词</h2>
+        <p>以下关键词对应项目的处理能力、模块范围、目标编译器与生态标签。</p>
+        <div class="pill-row keywords"><span class="pill">zGameWare</span><span class="pill">游戏引擎</span><span class="pill">渲染引擎</span><span class="pill">DrawEngine</span><span class="pill">AGG</span><span class="pill">UI 体系</span><span class="pill">Chart</span><span class="pill">ScriptChart</span><span class="pill">CVTool</span><span class="pill">计算机视觉</span><span class="pill">H.264</span><span class="pill">H.265</span><span class="pill">HEVC</span><span class="pill">MP3</span><span class="pill">AAC</span><span class="pill">FLAC</span><span class="pill">Opus</span><span class="pill">MiniAudio</span><span class="pill">BASS</span><span class="pill">OpenGL</span><span class="pill">FMX</span><span class="pill">VCL</span><span class="pill">LCL</span><span class="pill">寻路</span><span class="pill">Nav</span><span class="pill">RULE</span><span class="pill">Object Pascal</span><span class="pill">Delphi</span><span class="pill">FPC</span><span class="pill">Lazarus</span><span class="pill">GPL-3.0-or-later</span><span class="pill">Z 体系</span></div>
+      </section>
+    </div>
+
+    <aside>
+      <section class="side-card" aria-labelledby="facts-title">
+        <h2 id="facts-title">关键信息</h2>
+        <dl class="fact-list"><div><dt>版本</dt><dd>v2.0.0（2026-12-20）；旧 2022 树在 tag <code>legacy-2022</code></dd></div><div><dt>代码许可</dt><dd>GPL-3.0-or-later（第三方许可见 <code>LICENSES/</code> 与 <code>THIRD_PARTY_NOTICES.md</code>）</dd></div><div><dt>命名空间</dt><dd>引擎 <code>GW.*</code>（522 文件）；<code>dep/</code> 共享 Z 底座保留 <code>Z.*</code>（97 文件）</dd></div><div><dt>规模</dt><dd><code>src/</code> 553 文件（303,902 行）；<code>dep/</code> 148,910 行；<code>demos/</code> 代码 360,817 行</dd></div><div><dt>演示工程</dt><dd>445 台：Delphi 203 + Lazarus 242；91 张实拍截图</dd></div><div><dt>验证工具链</dt><dd>Delphi 37.0（Win64）；FPC 3.2.2 + Lazarus 4.8（Windows x64）</dd></div><div><dt>验证结果</dt><dd>改名前后两次全量编译：Delphi 203/203、Lazarus 242/242；0 借用外部单元</dd></div><div><dt>数据源</dt><dd><code>source-data/</code>：CodeBuilder <code>.code_cfg</code> + PRP <code>job.json</code> / <code>OX2</code> / <code>Model.OX2</code></dd></div></dl>
+      </section>
+      <section class="side-card" style="margin-top:18px" aria-labelledby="links-title">
+        <h2 id="links-title">仓库与文档</h2>
+        <div class="link-list"><a href="https://github.com/PassByYou888/zGameWare" rel="noopener"><span>GitHub 仓库</span><span>↗</span></a>
+        <a href="https://github.com/PassByYou888/zGameWare/releases/tag/v2.0.0" rel="noopener"><span>Release v2.0.0</span><span>↗</span></a>
+        <a href="https://github.com/PassByYou888/zGameWare/blob/master/README.md" rel="noopener"><span>README 中文（含 91 张截图）</span><span>↗</span></a>
+        <a href="https://github.com/PassByYou888/zGameWare/blob/master/README_en.md" rel="noopener"><span>README English</span><span>↗</span></a>
+        <a href="https://github.com/PassByYou888/zGameWare/blob/master/llms.txt" rel="noopener"><span>llms.txt 索引</span><span>↗</span></a>
+        <a href="https://github.com/PassByYou888/zGameWare/blob/master/docs/README.md" rel="noopener"><span>docs 文档</span><span>↗</span></a>
+        <a href="https://github.com/PassByYou888/zGameWare/blob/master/source-data/README.md" rel="noopener"><span>source-data 数据源</span><span>↗</span></a>
+        <a href="https://github.com/PassByYou888/zGameWare/blob/master/THIRD_PARTY_NOTICES.md" rel="noopener"><span>THIRD_PARTY_NOTICES</span><span>↗</span></a>
+        <a href="https://github.com/PassByYou888/zGameWare/blob/master/LICENSE" rel="noopener"><span>LICENSE</span><span>↗</span></a></div>
+      </section>
+      <section class="side-card" style="margin-top:18px" aria-labelledby="related-title">
+        <h2 id="related-title">同站项目</h2>
+        <div class="link-list"><a href="znlp.html"><span>Z-NLP · 纯 Pascal 中文自然语言处理 + GBK 工具箱</span><span>→</span></a><a href="znetv2.html"><span>ZNetV2 · 纯 Pascal 网络与分布式应用内核</span><span>→</span></a><a href="z-mp3.html"><span>Z-MP3 · 纯 Pascal MP3 编解码库</span><span>→</span></a><a href="z-flac.html"><span>Z-FLAC · 纯 Pascal 原生 FLAC 无损编解码库</span><span>→</span></a><a href="z-opus.html"><span>Z-Opus · 纯 Pascal CELT-only Opus 与 Ogg Opus 库</span><span>→</span></a><a href="z-aac.html"><span>Z-AAC · 纯 Pascal AAC-LC 编解码库</span><span>→</span></a></div>
+      </section>
+    </aside>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>© 2026 老张 · Z Libraries 公开索引站 · 最新内容以各 GitHub 仓库为准</div>
+    <div class="footer-links">
+      <a href="index.html">首页</a>
+      <a href="sitemap.xml">Sitemap</a>
+      <a href="llms.txt">llms.txt</a>
+      <a href="https://github.com/PassByYou888/PassByYou888.github.io" rel="noopener">站点源码</a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
