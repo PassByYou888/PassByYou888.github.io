@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>zVision — 纯 Object Pascal 视觉库：渲染引擎 · 光栅系统 · H.264/H.265 · FFmpeg | Z Libraries</title>
+  <meta name="description" content="zVision（Z 视觉）是纯 Object Pascal 的独立视觉开源库：渲染引擎 DrawEngine（2D/Chart/UI/Coord3D，FMX/VCL/LCL/OpenGL 后端）、光栅系统 MemoryRaster（PNG/JPEG/WEBP/JPEG-LS、60 个 CVTOOL 图像算子）、AGG 矢量光栅化、纯 Pascal H.264/H.265 编解码与 FFmpeg 9.0.2 动态绑定；不含音频与 MediaKit；567 个源码文件（402 个 Z.* 单元、约 33.1 万行），419 台演示（Delphi 199 + Lazarus 220）双编译器编译通过，419 张截图，GPL-3.0。">
+  <meta name="keywords" content="zVision, Z 视觉, 视觉库, Object Pascal, Pascal, Delphi, FPC, Lazarus, Free Pascal, 渲染引擎, DrawEngine, 光栅系统, MemoryRaster, TMRaster, AGG, AggPasMod, CVTOOL, 计算机视觉, 图像处理, PNG, JPEG, WEBP, JPEG-LS, H.264, H.265, HEVC, FFmpeg, FFmpeg 9.0.2, 视频编解码, Reader, Writer, Pusher, Chart, 图表, ScriptChart, UI, Coord3D, OpenGL, FMX, VCL, LCL, 419 台演示, GPL-3.0">
+  <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
+  <link rel="canonical" href="https://passbyyou888.github.io/zvision.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:site_name" content="Z Libraries">
+  <meta property="og:title" content="zVision — 纯 Object Pascal 视觉库：渲染引擎 · 光栅系统 · H.264/H.265 · FFmpeg">
+  <meta property="og:description" content="zVision 把纯视觉能力装进同一棵 Pascal 源码树：DrawEngine 渲染引擎与 Chart/UI/Coord3D、MemoryRaster 光栅系统与 60 个 CVTOOL 算子、AGG 矢量光栅化、纯 Pascal H.264/H.265 编解码、FFmpeg 9.0.2 动态绑定；不含音频与 MediaKit。419 台演示工程（Delphi 199 + Lazarus 220）双编译器编译通过，419 张截图，GPL-3.0。">
+  <meta property="og:url" content="https://passbyyou888.github.io/zvision.html">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="zVision — 纯 Object Pascal 视觉库：渲染引擎 · 光栅系统 · H.264/H.265 · FFmpeg">
+  <meta name="twitter:description" content="纯 Object Pascal 视觉库：DrawEngine + 光栅系统 + CVTOOL 60 单元 + AGG + 纯 Pascal H.264/H.265 + FFmpeg 9.0.2 绑定；不含音频与 MediaKit；419 台 demo，419 张截图，GPL-3.0。">
+  <link rel="stylesheet" href="style.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"zVision","alternateName":"zVision / Z 视觉","description":"zVision（Z 视觉）是 Z 系的纯视觉开源发行库：纯 Object Pascal（Delphi / FPC-Lazarus），渲染引擎 DrawEngine（2D 绘制、Chart.* 31 单元、ScriptChart、UI 控件、Coord3D，FMX/VCL/LCL/OpenGL 后端）、光栅系统 MemoryRaster（TMRaster、PNG/JPEG/WEBP/JPEG-LS 编解码）、Z.Agg.* 134 单元矢量光栅化、60 单元 CVTOOL 图像处理算子、纯 Pascal H.264/H.265 编解码器（含 Reader/Writer 与 x64 SIMD）、FFmpeg 9.0.2 动态绑定（Reader/Writer/Pusher/GPU/ExtractTool/DataMarshal）；不含音频与 MediaKit。Source/ 567 个文件（402 个 .pas 单元，约 33.1 万行），demo/ 419 台演示（Delphi 199 + Lazarus 220），Delphi 37.0 199/199 与 FPC 3.2.2 / Lazarus 220/220 全量编译通过，419 张截图，GPL-3.0。","url":"https://passbyyou888.github.io/zvision.html","codeRepository":"https://github.com/PassByYou888/zVision","programmingLanguage":"Object Pascal","runtimePlatform":["Windows x64","Delphi 37","Free Pascal 3.2.2","Lazarus"],"version":"1.0.0","author":{"@type":"Person","name":"老张","url":"https://github.com/PassByYou888"},"isPartOf":{"@type":"WebSite","name":"Z Libraries","url":"https://passbyyou888.github.io/"},"keywords":"zVision, Pascal, Delphi, FPC, Lazarus, render engine, DrawEngine, raster, MemoryRaster, TMRaster, AGG, AggPasMod, CVTOOL, computer vision, image processing, PNG, JPEG, WEBP, JPEG-LS, H.264, H.265, HEVC, FFmpeg, video codec, Chart, ScriptChart, UI, Coord3D, OpenGL, FMX, VCL, LCL, GPL-3.0","license":"https://github.com/PassByYou888/zVision/blob/master/LICENSE"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Z Libraries","item":"https://passbyyou888.github.io/"},{"@type":"ListItem","position":2,"name":"zVision","item":"https://passbyyou888.github.io/zvision.html"}]}</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html" aria-label="Z Libraries 首页">
+      <span class="brand-mark" aria-hidden="true">Z</span>
+      <span>Z Libraries</span>
+    </a>
+    <nav class="nav" aria-label="主导航">
+      <a href="index.html">全部项目</a>
+      <a href="z-mp3.html">Z-MP3</a><a href="z-flac.html">Z-FLAC</a><a href="z-opus.html">Z-Opus</a><a href="z-aac.html">Z-AAC</a><a href="znetv2.html">ZNetV2</a><a href="znlp.html">Z-NLP</a><a href="gameware.html">zGameWare</a><a href="zchart.html">Z-Chart</a><a href="zvision.html">zVision</a>
+      <a href="https://github.com/PassByYou888" rel="noopener">GitHub ↗</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <div class="wrap breadcrumbs" aria-label="面包屑"><a href="index.html">Z Libraries</a> / zVision</div>
+  <section class="project-hero">
+    <div class="wrap">
+      <h1>zVision</h1>
+      <p class="project-sub">纯 Object Pascal 视觉库：渲染引擎 · 光栅系统 · H.264 / H.265 · FFmpeg · v1.0.0</p>
+      <p class="lead">zVision（“Z 视觉”）把一套完整的纯视觉能力装进同一棵 Object Pascal 源码树：<strong>渲染引擎</strong>（<code>Z.DrawEngine</code>：2D 绘制、<code>Chart.*</code> 31 单元、ScriptChart、UI 控件与窗口、Coord3D，FMX / VCL / LCL / OpenGL 后端）、<strong>光栅系统</strong>（<code>Z.MemoryRaster</code>：<code>TMRaster</code>、PNG / JPEG / WEBP / JPEG-LS 编解码、60 个 <code>CVTOOL.*</code> 图像算子）、<strong>AGG 矢量光栅化</strong>（<code>Z.Agg.*</code> 134 单元）、<strong>纯 Pascal H.264 / H.265</strong> 编解码器，以及 <strong>FFmpeg 9.0.2 动态绑定</strong>。沿用母体 <code>Z.*</code> 命名，<strong>不含任何音频支持与 MediaKit</strong>。567 个源码文件（402 个 <code>.pas</code> 单元、约 33.1 万行），419 台演示工程（Delphi 199 + Lazarus 220）在 Delphi 37.0 与 FPC 3.2.2 / Lazarus 上全量编译通过，附 419 张截图。GPL-3.0。</p>
+      <div class="meta-row"><span class="pill green">GPL-3.0</span><span class="pill blue">Delphi 37 + FPC 3.2.2 / Lazarus</span><span class="pill amber">419 台演示工程</span><span class="pill">419 张截图</span></div>
+    </div>
+  </section>
+
+  <div class="wrap project-layout">
+    <div>
+      <article class="content-card">
+        <h2>项目概述</h2>
+        <p>zVision 是 <code>PassByYou888/zVision</code> 仓库的 2026-12-21 重构版本：从 <a href="zchart.html">Z-Chart</a> / zAnalysis 体系的渲染闭包出发，按“只留视觉”的原则筛选光栅与渲染代码，并入 h264、h265、ffmpeg 三个源码目录，再从 S: / Q: 演示盘归集 419 台演示，保留 <code>Z.*</code> 原名、不做前缀改名。发布树的 <code>Source/</code> 有 567 个文件：根目录 59 个 <code>.pas</code>（基础闭包，约 13.1 万行）、<code>Render/</code> 274 个 <code>.pas</code> 与 67 个 <code>.inc</code> 及字体资源（约 16.2 万行）、<code>h264/</code> 36 个 <code>.pas</code>（约 1.53 万行，含 x64 SIMD 汇编）、<code>h265/</code> 17 个 <code>.pas</code>（约 0.89 万行，含表与 SIMD）、<code>ffmpeg/</code> 7 个 <code>.pas</code> + 14 个 <code>.inc</code>（约 0.93 万行）。</p>
+        <p>整理流水线：闭包筛选 → demo 归集与文档补齐 → PascalMake <code>discover</code> 生成 199 个 <code>.dproj</code> 与 220 个 <code>.lpi</code> → Delphi 37 与 FPC / Lazarus 全量编译（Delphi <strong>199/199</strong>、Lazarus <strong>220/220</strong>）→ 15 个逻辑分组英文提交 → 推送 GitHub → About / Topics / Release v1.0.0（10 个 FFmpeg 9.0.2 预编译库附件）→ 本页与搜索引擎收录。</p>
+        <div class="en-box"><strong>English overview:</strong> zVision is the standalone pure-vision library of the Z family for Delphi 37 and FPC 3.2.2 / Lazarus (Windows x64), keeping the original Z.* unit names. It bundles the DrawEngine rendering engine (2D, Chart.*, ScriptChart, UI widgets, Coord3D, FMX / VCL / LCL / OpenGL backends), the MemoryRaster raster system (PNG / JPEG / WEBP / JPEG-LS codecs and 60 CVTOOL operators), the 134-unit Agg-style vector rasterizer, pure Pascal H.264 and H.265 codecs, and dynamic FFmpeg 9.0.2 bindings. It contains no audio support and no MediaKit. 567 source files (402 .pas units, ~331k lines), 419 demo projects (199 Delphi + 220 Lazarus) building green on both compilers, 419 screenshots, GPL-3.0.</div>
+      </article>
+
+      <section class="content-card" aria-labelledby="caps-title">
+        <h2 id="caps-title">核心模块</h2>
+        <ul class="clean">
+          <li><strong>渲染引擎（<code>Z.DrawEngine*</code>）：</strong>基础 2D 绘制、节点树 <code>Z.DrawEngine.Node</code>、框选工具 <code>BoxListTool</code>、图片查看器 <code>PictureViewer</code>；图表族 <code>Chart.*</code> 31 单元（折线、面积、柱状、散点、饼图、圆环 3D、蜡烛图、箱线图、直方图、热力图、ROC、误差棒、层级图、3D 表面/实体/景深投影、坐标轴、图例、组合、场景、主题）；脚本图表 <code>ScriptChart.*</code>；三维坐标 <code>Coord3D / Coord3D.Scene</code>；控件系统 <code>UI.*</code> 12 单元（App、Window、Core、Widgets、List、Combo、Text、Image、Popup、Anim、Theme、Types）。</li>
+          <li><strong>界面后端：</strong><code>DrawInterfaceInFMX</code>（FMX、SlowFMX、ControlBoxForFMX）、<code>DrawInterfaceInVCL</code>（VCL）供 Delphi 使用；<code>LCLDrawEngineControl</code>、<code>LCLDrawEngineImage</code>、<code>LCL_Opengl</code>（含 Lazarus 包 <code>ZDrawEngineLCLOpenGL.lpk</code>）供 FPC / Lazarus 使用。</li>
+          <li><strong>光栅系统（<code>Z.MemoryRaster*</code>）：</strong><code>TMRaster</code> 内存光栅容器、像素格式转换、字体与文本栅格化、几何绘制；内置 PNG、JPEG（IJG 派生 11 单元）、WEBP（libwebp 派生 11 个 <code>.inc</code>）、JPEG-LS（<code>Z.JLS.*</code> 10 单元）编解码。</li>
+          <li><strong>CVTOOL 图像算子（60 单元）：</strong>阈值、滤波、高斯、双边、Canny、直方图、颜色、形态学、距离变换、连通域、轮廓、霍夫变换、角点、SIFT / SURF / ORB / BRISK / HOG、模板匹配、形状匹配、光流、相位相关、GrabCut、KMeans、分割、Inpaint、CLAHE、Remap / Warp、二维码与条码、单应、标定、矩、统计。</li>
+          <li><strong>AGG 矢量光栅化（<code>Z.Agg.*</code>，134 单元）：</strong>AGG 2.4 的 Pascal 移植 AggPasMod：路径存储与生成器、描边、扫描线光栅化、裁剪、渐变、图案过滤、合成、20 余种像素格式适配、仿射/透视/变形变换。</li>
+          <li><strong>纯 Pascal H.264（<code>Source/h264</code>，36 个 <code>.pas</code>）：</strong>解码器（<code>Z.h264.dec.*</code>）、编码器（<code>Encoder</code>、<code>MB_encoder</code>、<code>Motion_est</code>、<code>RateControl</code>、<code>Transquant</code>、<code>Loopfilter</code> 等）、比特流与参数集、Reader / Writer（含 Y4M）、x64 SIMD 汇编（<code>h264_simd_x64</code>、<code>pixel_4x4_x64</code>、<code>frame_x64.asm</code> 等及 <code>.obj</code>）、渲染桥接 <code>Z.DrawEngine.H264 / Y4M</code>。</li>
+          <li><strong>纯 Pascal H.265 / HEVC（<code>Source/h265</code>，17 个 <code>.pas</code>）：</strong>解码器（<code>Decoder</code>、<code>CABAC</code>、<code>Residual</code>、<code>IntraPred</code>、<code>InterPred</code>、<code>Deblock</code>、<code>Transform</code>、<code>Params</code>）、编码器与 Writer、Reader、表与 SIMD、渲染桥接 <code>Z.DrawEngine.H265</code>。</li>
+          <li><strong>FFmpeg 9.0.2 动态绑定（<code>Source/ffmpeg</code>，21 文件）：</strong><code>Z.FFMPEG</code> 动态加载（ABI 主版本 avutil 61 / avcodec 63 / avformat 63 / avfilter 12 / avdevice 63 / swscale 10 / swresample 7），提供 Reader、Writer、Pusher、GPU、ExtractTool、DataMarshal；预编译动态库是 Release 附件，不在源码树。</li>
+          <li><strong>明确剔除：</strong>MediaKit、<code>Z.MiniAudio.*</code>、BASS（<code>Z.Sound.Bass.API</code>）、<code>SoundInterfaceInBass</code>、依赖音频的 <code>Z.FFMPEG.Player1/2/3</code>、依赖 Learn 的 <code>Chart.Learn</code> / <code>Chart.ScriptBoard</code>；对 <code>Source/</code> 全文检索音频后端符号命中 0 个文件。</li>
+        </ul>
+      </section>
+
+      <section class="content-card" aria-labelledby="demo-title">
+        <h2 id="demo-title">419 台演示工程与截图画廊</h2>
+        <p><code>demo/</code> 共 419 台，每台都有源码、<code>.dproj</code> / <code>.lpi</code>、<code>README.md</code> 与 <code>screenshot.jpg</code>：</p>
+        <ul class="clean">
+          <li><strong>Delphi（199 台）：</strong>Render_Demo 99、CVTool_Demo 78、Chart_Demo 17、FFMPEG_Demo 5（FMX / VCL 混合）。</li>
+          <li><strong>Lazarus（220 台）：</strong>Render_Demo 110、CVTool_Demo 78、Chart_Demo 18、FFMPEG_Demo 8、h264_demo 3、h265_demo 3。</li>
+        </ul>
+        <p>每个套件根目录有一个 <code>pmmake.pms</code>（PascalMake <code>discover</code> 模式），统一生成/矫正工程文件与相对单元路径。整树编译：<code>pmmake --build-tree=demo\Delphi --jobs=4 --mode=Release</code> 与 <code>pmmake --build-tree=demo\Lazarus --jobs=8 --mode=Release</code>。全部 419 张截图平铺在仓库 <code>README.md</code> / <code>README_en.md</code> 末尾的「完整截图」一节。</p>
+      </section>
+
+      <section class="content-card" aria-labelledby="quick-title">
+        <h2 id="quick-title">快速开始</h2>
+        <p>把需要的 <code>Source</code> 子目录加入单元搜索路径（Delphi Library Path 或 FPC <code>-Fu</code> / <code>-Fi</code>）：<code>Source</code>、<code>Source/Render</code>、<code>Source/h264</code>、<code>Source/h265</code>、<code>Source/ffmpeg</code>，再加当前平台的界面后端目录（Delphi：<code>DrawInterfaceInFMX</code>、<code>DrawInterfaceInVCL</code>；Lazarus：<code>LCLDrawEngineControl</code>、<code>LCLDrawEngineImage</code>、<code>LCL_Opengl</code>）。</p>
+        <pre><code>uses
+  Z.MemoryRaster, Z.MemoryRaster.PNG, Z.DrawEngine, Z.Geometry2D;
+
+var
+  R: TMRaster;
+begin
+  R := TMRaster.Create;
+  try
+    R.LoadFromFile('input.png');
+    R.SaveToJpegYCbCrFile('output.jpg', 85);
+  finally
+    R.Free;
+  end;
+end.</code></pre>
+        <p>FFmpeg 9.0.2 预编译库：去 <a href="https://github.com/PassByYou888/zVision/releases/tag/v1.0.0" rel="noopener">zVision Release v1.0.0</a> 下载 <code>ffmpeg-9.0.2-prebuilt-&lt;platform&gt;.7z</code>（10 个平台：win64、win32、winarm64、linux64、linux-arm64、linux-loongarch64、freebsd-x64、macos-x64、macos-arm64、android-arm64），解压后调用 <code>Load_ffmpeg('&lt;解压目录&gt;/&lt;平台&gt;')</code> 或把动态库放到 exe 同目录。纯 Pascal 的 h264_demo / h265_demo 不依赖 FFmpeg。</p>
+      </section>
+
+      <section class="content-card" aria-labelledby="fit-title">
+        <h2 id="fit-title">适用场景、验证口径与边界</h2>
+        <div class="two-col">
+          <div class="mini-panel"><h3>适合使用</h3><ul class="clean"><li>在 Delphi（FMX / VCL）或 Lazarus / FPC（LCL / OpenGL）桌面程序中嵌入自绘控件、2D / 3D 矢量渲染与数据可视化图表。</li><li>纯 Pascal、无外部运行时依赖的图像编解码、栅格化与 CV 算子处理。</li><li>把 H.264 / H.265 码流解码成光栅帧直接进渲染管线，或用 FFmpeg 处理容器、编码、解码、推拉流。</li><li>只要视觉能力、不引入 MediaKit 应用框架与音频栈的项目。</li></ul></div>
+          <div class="mini-panel"><h3>边界与限制（如实披露）</h3><ul class="clean"><li><strong>仅编译验证</strong>：Windows x64 上 Delphi 37.0 199/199（1020.0 秒）、FPC 3.2.2 / Lazarus 220/220（整树枚举 224 个工程含 4 个不纳入仓库的 GDI 文本探针，1067.9 秒）；另做核心单元 FPC 冒烟（520,096 行、31.5 秒）。未逐台运行界面；Linux / macOS、Delphi 旧版本、FMX/VCL 在 FPC 下、LCL 在 Delphi 下均未实测。</li><li>截图来自 S: / Q: 源 demo 盘的历史运行记录；Delphi 侧 <code>_904_SeekIndexFMX</code> 借用同编号 Lazarus 版面并在 README 注明。</li><li>FFmpeg 绑定需要匹配的 FFmpeg 9.0.2 动态库；<code>win64</code> 为 gyan.dev 官方完整构建（含 libx264 / libx265），其余平台为 <code>--enable-gpl --enable-libx264</code> 自构建。</li><li>H.264 / H.265 涉及独立专利池，GPL-3.0 只涉及版权、不授予专利许可；内置位图字体缓存资源的原始许可未留档；详见仓库 <code>THIRD_PARTY_NOTICES.md</code> 与 <code>LICENSES/</code>。</li></ul></div>
+        </div>
+      </section>
+
+      <section class="content-card" aria-labelledby="kw-title">
+        <h2 id="kw-title">技术关键词</h2>
+        <p>以下关键词对应项目的处理能力、模块范围、目标编译器与生态标签。</p>
+        <div class="pill-row keywords"><span class="pill">zVision</span><span class="pill">Z 视觉</span><span class="pill">视觉库</span><span class="pill">渲染引擎</span><span class="pill">DrawEngine</span><span class="pill">光栅系统</span><span class="pill">MemoryRaster</span><span class="pill">TMRaster</span><span class="pill">AGG</span><span class="pill">AggPasMod</span><span class="pill">CVTOOL</span><span class="pill">计算机视觉</span><span class="pill">图像处理</span><span class="pill">PNG</span><span class="pill">JPEG</span><span class="pill">WEBP</span><span class="pill">JPEG-LS</span><span class="pill">H.264</span><span class="pill">H.265</span><span class="pill">HEVC</span><span class="pill">FFmpeg</span><span class="pill">FFmpeg 9.0.2</span><span class="pill">Chart</span><span class="pill">ScriptChart</span><span class="pill">UI</span><span class="pill">Coord3D</span><span class="pill">OpenGL</span><span class="pill">FMX</span><span class="pill">VCL</span><span class="pill">LCL</span><span class="pill">Object Pascal</span><span class="pill">Delphi</span><span class="pill">FPC</span><span class="pill">Lazarus</span><span class="pill">GPL-3.0</span></div>
+      </section>
+    </div>
+
+    <aside>
+      <section class="side-card" aria-labelledby="facts-title">
+        <h2 id="facts-title">关键信息</h2>
+        <dl class="fact-list">
+          <div><dt>版本</dt><dd>v1.0.0（2026-12-21）</dd></div>
+          <div><dt>代码许可</dt><dd>GPL-3.0（第三方许可见 <code>LICENSES/</code> 与 <code>THIRD_PARTY_NOTICES.md</code>）</dd></div>
+          <div><dt>命名空间</dt><dd><code>Z.*</code>（沿用母体命名，不做前缀改名）</dd></div>
+          <div><dt>源码规模</dt><dd>567 文件：402 个 <code>.pas</code> 单元（约 33.1 万行）、133 个 <code>.inc</code>、SIMD 汇编、字体资源</dd></div>
+          <div><dt>源码分层</dt><dd>根 59 单元；Render 274 单元；h264 36 单元；h265 17 单元；ffmpeg 7 单元 + 14 个 <code>.inc</code></dd></div>
+          <div><dt>演示工程</dt><dd>419 台：Delphi 199（4 套）+ Lazarus 220（6 套）；419 张截图</dd></div>
+          <div><dt>验证工具链</dt><dd>Delphi 37.0（Win64）；FPC 3.2.2 + Lazarus；PascalMake</dd></div>
+          <div><dt>验证结果</dt><dd>Delphi 199/199、Lazarus 220/220 全量编译通过；核心单元 FPC 冒烟通过（只做编译验证）</dd></div>
+          <div><dt>FFmpeg 附件</dt><dd>Release v1.0.0：10 个平台 <code>ffmpeg-9.0.2-prebuilt-&lt;platform&gt;.7z</code></dd></div>
+          <div><dt>不含</dt><dd>音频支持（MiniAudio / BASS / Z.Sound / SoundInterface）、MediaKit、Learn 分支与 Learn 演示</dd></div>
+        </dl>
+      </section>
+      <section class="side-card" style="margin-top:18px" aria-labelledby="links-title">
+        <h2 id="links-title">仓库与文档</h2>
+        <div class="link-list"><a href="https://github.com/PassByYou888/zVision" rel="noopener"><span>GitHub 仓库</span><span>↗</span></a>
+        <a href="https://github.com/PassByYou888/zVision/releases/tag/v1.0.0" rel="noopener"><span>Release v1.0.0（含 FFmpeg 预编译库）</span><span>↗</span></a>
+        <a href="https://github.com/PassByYou888/zVision/blob/master/README.md" rel="noopener"><span>README 中文（含 419 张截图）</span><span>↗</span></a>
+        <a href="https://github.com/PassByYou888/zVision/blob/master/README_en.md" rel="noopener"><span>README English</span><span>↗</span></a>
+        <a href="https://github.com/PassByYou888/zVision/blob/master/demo/README.md" rel="noopener"><span>demo 演示索引</span><span>↗</span></a>
+        <a href="https://github.com/PassByYou888/zVision/blob/master/docs/ARCHITECTURE.md" rel="noopener"><span>docs/ARCHITECTURE 架构与单元地图</span><span>↗</span></a>
+        <a href="https://github.com/PassByYou888/zVision/blob/master/llms.txt" rel="noopener"><span>llms.txt 索引</span><span>↗</span></a>
+        <a href="https://github.com/PassByYou888/zVision/blob/master/source-data/README.md" rel="noopener"><span>source-data 构建源头与筛选记录</span><span>↗</span></a>
+        <a href="https://github.com/PassByYou888/zVision/blob/master/THIRD_PARTY_NOTICES.md" rel="noopener"><span>THIRD_PARTY_NOTICES</span><span>↗</span></a>
+        <a href="https://github.com/PassByYou888/zVision/blob/master/LICENSE" rel="noopener"><span>LICENSE</span><span>↗</span></a></div>
+      </section>
+      <section class="side-card" style="margin-top:18px" aria-labelledby="related-title">
+        <h2 id="related-title">同站项目</h2>
+        <div class="link-list"><a href="zchart.html"><span>Z-Chart · 纯 Object Pascal 图表与脚本图表栈</span><span>→</span></a><a href="gameware.html"><span>zGameWare · 纯 Object Pascal 游戏引擎与多媒体技术栈</span><span>→</span></a><a href="znlp.html"><span>Z-NLP · 纯 Pascal 中文自然语言处理 + GBK 工具箱</span><span>→</span></a><a href="znetv2.html"><span>ZNetV2 · 纯 Pascal 网络与分布式应用内核</span><span>→</span></a><a href="z-mp3.html"><span>Z-MP3 · 纯 Pascal MP3 编解码库</span><span>→</span></a><a href="z-flac.html"><span>Z-FLAC · 纯 Pascal 原生 FLAC 无损编解码库</span><span>→</span></a></div>
+      </section>
+    </aside>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>© 2026 老张 · Z Libraries 公开索引站 · 最新内容以各 GitHub 仓库为准</div>
+    <div class="footer-links">
+      <a href="index.html">首页</a>
+      <a href="sitemap.xml">Sitemap</a>
+      <a href="llms.txt">llms.txt</a>
+      <a href="https://github.com/PassByYou888/PassByYou888.github.io" rel="noopener">站点源码</a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

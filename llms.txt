@@ -47,6 +47,14 @@ Author: 老张 (https://github.com/PassByYou888)
   - Build and verify: https://github.com/PassByYou888/Z-Chart/blob/main/docs/build-and-verify.md
   - Third-party notices: https://github.com/PassByYou888/Z-Chart/blob/main/THIRD_PARTY_NOTICES.md
 
+- [zVision — 纯 Object Pascal 视觉库（渲染引擎 · 光栅系统 · H.264/H.265 · FFmpeg）](https://passbyyou888.github.io/zvision.html): zVision（Z 视觉）是 Z 系的纯视觉开源发行库，沿用 Z.* 单元命名，不含任何音频支持与 MediaKit。渲染引擎 DrawEngine（2D 绘制、Chart.* 31 单元、ScriptChart、UI 控件、Coord3D，FMX/VCL/LCL/OpenGL 后端）、光栅系统 MemoryRaster（TMRaster、PNG/JPEG/WEBP/JPEG-LS 编解码）、AGG 2.4 矢量光栅化 134 单元、CVTOOL 60 个图像算子、纯 Pascal H.264/H.265 编解码器（Reader/Writer、x64 SIMD）、FFmpeg 9.0.2 动态绑定（Reader/Writer/Pusher/GPU/ExtractTool/DataMarshal）。Source/ 567 个文件（402 个 .pas 单元，约 33.1 万行），demo/ 419 台演示工程（Delphi 199 + Lazarus 220），每台有 README 与截图（共 419 张）。Windows x64 上 Delphi 37.0 199/199、FPC 3.2.2 / Lazarus 220/220 全量编译通过（只做编译验证）；FFmpeg 9.0.2 预编译动态库（10 个平台）为 Release v1.0.0 附件。GPL-3.0。
+  - Repository: https://github.com/PassByYou888/zVision
+  - Release: https://github.com/PassByYou888/zVision/releases/tag/v1.0.0
+  - Documentation: https://github.com/PassByYou888/zVision/blob/master/docs/ARCHITECTURE.md
+  - LLM index: https://github.com/PassByYou888/zVision/blob/master/llms.txt
+  - Source record: https://github.com/PassByYou888/zVision/blob/master/source-data/README.md
+  - Third-party notices: https://github.com/PassByYou888/zVision/blob/master/THIRD_PARTY_NOTICES.md
+
 ## Notes
 
 - Each project is an independent source-copyable library; see the repository README, docs and LICENSE for authoritative details.
@@ -54,4 +62,5 @@ Author: 老张 (https://github.com/PassByYou888)
 - Z-NLP is not an LLM and not a deep-learning framework: it is deterministic dictionaries + statistics + rules. Verified on Windows x64 with FPC 3.2.2 / Lazarus 4.8 (89/89 demo desks built, 516/517 self-test checks passed); Delphi, Linux and macOS were not tested in v1.0.0.
 - zGameWare is licensed GPL-3.0-or-later; its BASS binaries are proprietary and optional, codec standards involve patent pools, and its demos were compile-verified on Windows x64 with Delphi 37 and FPC 3.2.2 / Lazarus 4.8 (203/203 and 242/242 projects built; not run one by one). See the repository README and THIRD_PARTY_NOTICES before use.
 - Z-Chart is licensed GPL-3.0-or-later and keeps the original Z.* unit names. Verified on Windows x64 with Delphi 37 (17/17 demos) and FPC 3.2.2 / Lazarus 4.8 (18/18 demos); 34 demos ran headless and demo 296 was checked page by page (14 pages). Linux/macOS, VCL windows and hardware OpenGL were not individually verified; see the repository README and THIRD_PARTY_NOTICES for font and legacy-cipher notes.
+- zVision is licensed GPL-3.0, keeps original Z.* unit names, and deliberately contains no audio support and no MediaKit (no MiniAudio, BASS, Z.Sound, SoundInterface or FFmpeg player units). Its demos were compile-verified on Windows x64 only (Delphi 37 199/199, FPC 3.2.2 / Lazarus 220/220; screenshots come from earlier runs on the source demo drives); FFmpeg 9.0.2 shared libraries are Release v1.0.0 assets; H.264/H.265 involve patent pools. See the repository README and THIRD_PARTY_NOTICES.
 - This site is a discovery index. It does not replace repository documentation, source code, verification notes or license terms.
