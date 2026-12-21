@@ -1,6 +1,6 @@
 # Z Libraries
 
-> Public index for pure-Pascal open-source libraries by 老张: Z-MP3, Z-FLAC, Z-Opus, Z-AAC audio codec libraries, ZNetV2, a pure-Pascal networking and distributed application kernel built on the single CrossSocket-FPC interface, Z-NLP, a pure Object Pascal toolkit for Chinese natural language processing and GBK text handling, and zGameWare, a pure Object Pascal game engine and multimedia stack (render engine with UI, Chart, CVTool, H.264/H.265, MP3/AAC/FLAC/Opus, MiniAudio, BASS, Nav, RULE; 445 demos). FPC/Lazarus and Delphi compatible.
+> Public index for pure-Pascal open-source libraries by 老张: Z-MP3, Z-FLAC, Z-Opus, Z-AAC audio codec libraries, ZNetV2, a pure-Pascal networking and distributed application kernel built on the single CrossSocket-FPC interface, Z-NLP, a pure Object Pascal toolkit for Chinese natural language processing and GBK text handling, zGameWare, a pure Object Pascal game engine and multimedia stack (render engine with UI, Chart, CVTool, H.264/H.265, MP3/AAC/FLAC/Opus, MiniAudio, BASS, Nav, RULE; 445 demos), and Z-Chart, a pure Object Pascal chart and script-chart stack (Chart engine, ScriptChart flowcharts and chart documents, DrawEngine + UI, MemoryRaster + CVTool, AGG 2.4 / AggPasMod, pascal_jls, Z foundation closure; 35 demos, 62 screenshots). FPC/Lazarus and Delphi compatible.
 
 Site: https://passbyyou888.github.io/
 Author: 老张 (https://github.com/PassByYou888)
@@ -39,10 +39,19 @@ Author: 老张 (https://github.com/PassByYou888)
   - LLM index: https://github.com/PassByYou888/zGameWare/blob/master/llms.txt
   - Third-party notices: https://github.com/PassByYou888/zGameWare/blob/master/THIRD_PARTY_NOTICES.md
 
+- [Z-Chart — 纯 Object Pascal 图表与脚本图表栈](https://passbyyou888.github.io/zchart.html): Z-Chart 是 Z 系独立纯 Object Pascal 图表与脚本图表栈（保留 Z.* 原名）：Chart 图表引擎 33 单元（12 种平面图表、复合图、立体/深度/曲面 3D、2D/3D 效果系列、30 套主题）、ScriptChart 脚本流程图与图表文档（TD/LR 自动布局、9 种节点形状、chart 块与 CSV 数据、容错与 Markdown 导出）、DrawEngine 渲染引擎与 UI（FMX/VCL/LCL/OpenGL 接口）、MemoryRaster 光栅引擎与 60 单元 CVTool、AGG 2.4 / AggPasMod（158 文件）、pascal_jls JPEG-LS（10 单元）与 163 文件 Z 基础闭包；35 台演示工程（Delphi 17 + Lazarus 18）在 Delphi 37 与 FPC 3.2.2 / Lazarus 4.8 上全量编译通过，62 张 1440×900 实拍截图，GPL-3.0-or-later。
+  - Repository: https://github.com/PassByYou888/Z-Chart
+  - Release: https://github.com/PassByYou888/Z-Chart/releases/tag/v1.0.0
+  - Documentation: https://github.com/PassByYou888/Z-Chart/blob/main/docs/README.md
+  - LLM index: https://github.com/PassByYou888/Z-Chart/blob/main/llms.txt
+  - Build and verify: https://github.com/PassByYou888/Z-Chart/blob/main/docs/build-and-verify.md
+  - Third-party notices: https://github.com/PassByYou888/Z-Chart/blob/main/THIRD_PARTY_NOTICES.md
+
 ## Notes
 
 - Each project is an independent source-copyable library; see the repository README, docs and LICENSE for authoritative details.
 - ZNetV2 deliberately exposes exactly one network interface: CrossSocket-FPC. Legacy ICS, ICS9, DIOCP, Indy, Synapse and old CrossSocket interfaces are deprecated.
 - Z-NLP is not an LLM and not a deep-learning framework: it is deterministic dictionaries + statistics + rules. Verified on Windows x64 with FPC 3.2.2 / Lazarus 4.8 (89/89 demo desks built, 516/517 self-test checks passed); Delphi, Linux and macOS were not tested in v1.0.0.
 - zGameWare is licensed GPL-3.0-or-later; its BASS binaries are proprietary and optional, codec standards involve patent pools, and its demos were compile-verified on Windows x64 with Delphi 37 and FPC 3.2.2 / Lazarus 4.8 (203/203 and 242/242 projects built; not run one by one). See the repository README and THIRD_PARTY_NOTICES before use.
+- Z-Chart is licensed GPL-3.0-or-later and keeps the original Z.* unit names. Verified on Windows x64 with Delphi 37 (17/17 demos) and FPC 3.2.2 / Lazarus 4.8 (18/18 demos); 34 demos ran headless and demo 296 was checked page by page (14 pages). Linux/macOS, VCL windows and hardware OpenGL were not individually verified; see the repository README and THIRD_PARTY_NOTICES for font and legacy-cipher notes.
 - This site is a discovery index. It does not replace repository documentation, source code, verification notes or license terms.

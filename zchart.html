@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Z-Chart — 纯 Object Pascal 图表与脚本图表栈 | Z Libraries</title>
+  <meta name="description" content="Z-Chart 是 Z 系纯 Object Pascal 图表与脚本图表栈（保留 Z.* 原名）：Chart 33 单元、ScriptChart 流程图/图表文档、DrawEngine/UI、MemoryRaster/CVTool、AGG 2.4 与 JLS、Z 基础闭包；35 台演示工程（Delphi 17 + Lazarus 18）双编译器全绿，62 张实拍截图，GPL-3.0-or-later。">
+  <meta name="keywords" content="Z-Chart, 图表引擎, Chart, ScriptChart, 流程图, 图表文档, 脚本图表, Object Pascal, Pascal, Delphi, FPC, Lazarus, Free Pascal, DrawEngine, UI 体系, MemoryRaster, 光栅引擎, CVTool, 计算机视觉, AGG, AggPasMod, JPEG-LS, 矢量图形, 3D 图表, 数据可视化, Z 体系, 开源, GPL-3.0-or-later">
+  <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
+  <link rel="canonical" href="https://passbyyou888.github.io/zchart.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:site_name" content="Z Libraries">
+  <meta property="og:title" content="Z-Chart — 纯 Object Pascal 图表与脚本图表栈">
+  <meta property="og:description" content="Z-Chart 把 Chart 图表引擎、ScriptChart 流程图/图表文档、DrawEngine/UI、MemoryRaster/CVTool、AGG/JLS 与 Z 基础闭包装进同一棵纯 Pascal 源码树：35 台演示工程双编译器全绿，62 张实拍截图，GPL-3.0-or-later。">
+  <meta property="og:url" content="https://passbyyou888.github.io/zchart.html">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Z-Chart — 纯 Object Pascal 图表与脚本图表栈">
+  <meta name="twitter:description" content="纯 Object Pascal 图表与脚本图表栈：Chart 33 单元、ScriptChart、DrawEngine/UI、MemoryRaster/CVTool、AGG/JLS、Z 闭包；35 台 demo，62 张截图，GPL-3.0-or-later。">
+  <link rel="stylesheet" href="style.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"Z-Chart","alternateName":"Z-Chart / Z.DrawEngine.Chart.* + Z.DrawEngine.ScriptChart.*","description":"Z-Chart 是 Z 系纯 Object Pascal 的图表与脚本图表栈，保留母体 Z.* 原名：Chart 图表引擎 33 单元（折线、面积、柱/堆叠、箱线、蜡烛、饼/环、散点、直方图、热力图、层级、ROC、误差棒、复合图、3D 立体/深度/曲面/投影、2D/3D 效果系列）；ScriptChart 脚本流程图与图表文档（3 单元 + 10 片段）；DrawEngine 核心 6 单元 + UI 12 单元 + FMX/VCL/LCL/OpenGL 接口；MemoryRaster 光栅与 60 单元 CVTool；AGG 2.4/AggPasMod 158 文件与 pascal_jls 10 单元；163 文件 Z 基础闭包。35 台演示工程（Delphi 17 + Lazarus 18）在 Delphi 37 与 FPC 3.2.2 / Lazarus 4.8 上全量编译通过，62 张 1440×900 实拍截图。GPL-3.0-or-later。","url":"https://passbyyou888.github.io/zchart.html","codeRepository":"https://github.com/PassByYou888/Z-Chart","programmingLanguage":"Object Pascal","runtimePlatform":["Windows x64","Delphi 37","Free Pascal 3.2.2","Lazarus 4.8"],"version":"1.0.0","author":{"@type":"Person","name":"老张","url":"https://github.com/PassByYou888"},"isPartOf":{"@type":"WebSite","name":"Z Libraries","url":"https://passbyyou888.github.io/"},"keywords":"Z-Chart, Pascal, Delphi, FPC, Lazarus, Object Pascal, chart, chart engine, ScriptChart, flowchart, diagram, chart document, DrawEngine, UI, MemoryRaster, raster, CVTool, computer vision, AGG, AggPasMod, JPEG-LS, vector graphics, 3D charts, data visualization, GPL-3.0-or-later","license":"https://github.com/PassByYou888/Z-Chart/blob/main/LICENSE"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Z Libraries","item":"https://passbyyou888.github.io/"},{"@type":"ListItem","position":2,"name":"Z-Chart","item":"https://passbyyou888.github.io/zchart.html"}]}</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html" aria-label="Z Libraries 首页">
+      <span class="brand-mark" aria-hidden="true">Z</span>
+      <span>Z Libraries</span>
+    </a>
+    <nav class="nav" aria-label="主导航">
+      <a href="index.html">全部项目</a>
+      <a href="z-mp3.html">Z-MP3</a><a href="z-flac.html">Z-FLAC</a><a href="z-opus.html">Z-Opus</a><a href="z-aac.html">Z-AAC</a><a href="znetv2.html">ZNetV2</a><a href="znlp.html">Z-NLP</a><a href="gameware.html">zGameWare</a><a href="zchart.html">Z-Chart</a>
+      <a href="https://github.com/PassByYou888" rel="noopener">GitHub ↗</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <div class="wrap breadcrumbs" aria-label="面包屑"><a href="index.html">Z Libraries</a> / Z-Chart</div>
+  <section class="project-hero">
+    <div class="wrap">
+      <h1>Z-Chart</h1>
+      <p class="project-sub">纯 Object Pascal 图表与脚本图表栈 · v1.0.0</p>
+      <p class="lead">Z-Chart 把「画一张图 / 生成一张流程图 / 做一个数据看板或离线出图工具」需要的底层能力装进同一棵纯 Pascal 源码树：<strong>Chart 图表引擎</strong>（33 个单元，12 种平面图表 + 复合图 + 立体/深度/曲面 3D + 2D/3D 效果系列 + 30 套主题）、<strong>ScriptChart</strong>（文本脚本生成流程图与图表文档）、<strong>DrawEngine 渲染引擎与 UI</strong>（FMX / VCL / Lazarus LCL / OpenGL 接口）、<strong>MemoryRaster 光栅引擎与 60 单元 CVTool</strong>、<strong>AGG 2.4 / AggPasMod</strong>、<strong>pascal_jls JPEG-LS</strong>，以及 <strong>Z 基础库闭包</strong>。35 台演示工程（Delphi 17 + Lazarus 18）在 Delphi 37 与 FPC 3.2.2 / Lazarus 4.8 上全量编译通过，附 62 张 1440×900 实拍截图。GPL-3.0-or-later。</p>
+      <div class="meta-row"><span class="pill green">GPL-3.0-or-later</span><span class="pill blue">Delphi 37 + FPC 3.2.2 / Lazarus 4.8</span><span class="pill amber">35 台演示工程</span><span class="pill">62 张实拍截图</span><span class="pill">保留 Z.* 原名</span></div>
+    </div>
+  </section>
+
+  <div class="wrap project-layout">
+    <div>
+      <article class="content-card">
+        <h2>项目概述</h2>
+        <p>Z-Chart 是从 Z 系图形母体（<code>X:\Render</code> 的 Chart / ScriptChart / DrawEngine / MemoryRaster 分支与 <code>X:\</code> 的 Z 底座）整理出的独立开源仓库（v1.0.0）。全树 834 个文件、约 81.7 MB：<code>src/</code> 360 个文件（286 <code>.pas</code> + 67 <code>.inc</code>，214,001 行，另有 2 <code>.rc</code>、2 <code>.RES</code>、2 <code>.zFont</code>、1 <code>.lpk</code>），<code>dep/</code> 163 个文件（66 <code>.pas</code> + 93 <code>.inc</code> + 2 <code>.asm</code> + 2 <code>.obj</code>，242,892 行），<code>demos/</code> 35 台工程 + 62 张 q50 JPG 截图，<code>docs/</code>、<code>source-data/</code>、<code>LICENSES/</code> 齐全。</p>
+        <p>整理流水线：CodeBuilder 10 条规则导出 523 个源文件（二次运行幂等，284 条指令 0 错）→ 弃用母体旧版 <code>Z.AES.pas</code> / <code>Z.Int128.pas</code>，改用 Z-H265 洁净实现并修补 Delphi 37 兼容性 → <code>S:\Chart_Demo</code> 17 台 Delphi 与 <code>Q:\Chart_Demo</code> 18 台 Lazarus 去构建产物后合并 → pmmake 统一生成 35 个工程（17 <code>.dproj</code> + 18 <code>.lpi</code>，0 警告、无绝对路径）→ 两次全量重建 <strong>Delphi 17/17</strong>、<strong>Lazarus 18/18</strong> → 34 台无人值守运行 + Delphi 296 以 <code>--snapshot-all</code> 导出 14 页 → 62 张实拍截图 → 7 个逻辑分组英文提交。</p>
+        <div class="en-box"><strong>English overview:</strong> Z-Chart is a pure Object Pascal chart and script-chart stack for Delphi 37 and FPC 3.2.2 / Lazarus 4.8 (Windows x64), keeping the original Z.* unit names. It bundles the Chart engine (33 units: 12 flat chart types, composite charts, solid/depth/surface 3D decorators, 2D/3D effect series, 30 themes), ScriptChart (3 units + 10 includes for flowcharts and chart documents), DrawEngine + UI with FMX / VCL / LCL / OpenGL interfaces, MemoryRaster with 60 CVTool units, AGG 2.4 / AggPasMod (158 files), pascal_jls JPEG-LS (10 units) and the 163-file Z foundation closure. 35 demos (17 Delphi + 18 Lazarus) build green on both compilers; 62 real 1440x900 screenshots; GPL-3.0-or-later.</div>
+      </article>
+
+      <section class="content-card" aria-labelledby="caps-title">
+        <h2 id="caps-title">核心模块</h2>
+        <ul class="clean">
+          <li><strong>Chart 图表引擎（<code>Z.DrawEngine.Chart.*</code>，33 个 <code>.pas</code>）：</strong><code>TChart</code> 门面与 30 套主题注册表；平面图表 12 种——Line 折线、Area 面积、Bar 柱/堆叠、Box 箱线、Candle 蜡烛、Pie 饼/环、Scatter 散点、Histogram 直方图、Heatmap 热力图、Hierarchy 层级、Roc 曲线、ErrorBar 误差棒；Composite 复合图与 Dashboard/Scene 看板场景；3D 装饰 Solid3D / Depth3D / Surface3D / Project3D / Disc3D；2D/3D 效果系列（小提琴、加权桑基带、径向旭日、坡度、排名变化、六边形密度分箱、体素、瀑布帘、拉伸圆环等）；<code>Chart.Learn</code> 统计学习辅助。</li>
+          <li><strong>ScriptChart 脚本图表（<code>Z.DrawEngine.ScriptChart.*</code>，3 <code>.pas</code> + 10 <code>.inc</code>）：</strong>用文本脚本描述流程图（<code>flowchart</code> TD/LR、<code>userflow</code> LR、<code>block</code> TD/LR；九种节点形状、边型、subgraph、<code>&amp;</code> 扇入扇出、回路路由、备注、中文标签、自动分层布局）或图表文档（<code>chart</code> 块：柱线组合、堆叠、饼/环、散点、log10 轴、热力图、内联或 CSV 文件数据、脚本侧主题、警告容错与 Markdown 导出）。</li>
+          <li><strong>DrawEngine 渲染引擎与 UI：</strong>核心 6 单元（绘制引擎、3D 坐标与场景、节点、图片查看器）与 UI 12 单元（Core / Window / Widgets / App / Anim / Combo / Image / List / Popup / Text / Theme / Types）；Delphi FMX/VCL 接口 5 文件、Lazarus LCL 接口 3 文件与 <code>ZDrawEngineLCLOpenGL.lpk</code>；纯 CPU 光栅呈现，<code>--mode=raster</code> 不依赖 GPU 与 OpenGL 驱动。</li>
+          <li><strong>MemoryRaster 光栅引擎（110 文件，其中 <code>CVTOOL.*</code> 60 个 <code>.pas</code>）：</strong>PNG / JPEG / JPEG-LS / WebP 编解码、内置位图字体、形态学分割、运动估计、文档文本检测，以及 CVTool 阈值、滤波、边缘、轮廓、几何拟合、特征、模板匹配、光流、相机模型、二维码、文档文本检测等工具单元。</li>
+          <li><strong>AGG 2.4 / AggPasMod（<code>Z.Agg.*</code>，158 文件）与 pascal_jls（<code>Z.JLS.*</code>，10 单元）：</strong>抗锯齿矢量光栅化、路径存储与变换、扫描线 AA、渐变/图像 Span、像素格式模板；JPEG-LS 无损/近无损编解码。</li>
+          <li><strong>Z 基础库闭包（<code>dep/</code>，163 文件）：</strong>Z 核心（<code>Z.Core</code> 等）、字符串与容器、流、ZDB/ZDB2、JSON、Cipher、MD5、洁净修补版 <code>Z.AES.pas</code> / <code>Z.Int128.pas</code>，以及 <code>Chart.Learn</code> 所需的最小 <code>Z.Learn.*</code> / <code>Z.Industry.Common</code> / <code>Z.Industry.SPC</code> 子集。</li>
+          <li><strong>演示与文档：</strong>35 台演示编号 280–297——280 总览、281 趋势/缺口/堆叠、282 分布与不确定性、283 分类器证据、284 金融视图、285 十一宫格、286 主题实验室、287 压力实验室、288 分析工作台、289–290 立体/深度 3D、291–295 效果画廊、296 ScriptChart 14 页、297 Chart Camera Lab（仅 Lazarus）；中英文 README 末尾逐张嵌入 62 张截图并带说明。</li>
+        </ul>
+      </section>
+
+      <section class="content-card" aria-labelledby="quick-title">
+        <h2 id="quick-title">快速开始</h2>
+        <p>把 <code>src/</code> 与 <code>dep/</code> 加入编译器搜索路径（Delphi 用 <code>DCC_UnitSearchPath</code>，Lazarus 用 Other Unit Files；<code>Z.Define.inc</code> 由 <code>dep/</code> 提供），或直接打开 <code>demos/</code> 下任意工程。典型引用：</p>
+        <pre><code>uses
+  Z.DrawEngine.Chart, Z.DrawEngine.Chart.All,
+  Z.DrawEngine.ScriptChart, Z.DrawEngine, Z.MemoryRaster;</code></pre>
+        <p>整树构建（需要 pmmake 1.1；Delphi 先加载 <code>rsvars.bat</code>）：</p>
+        <pre><code>pmmake --build-tree=demos\delphi  --jobs=6 --mode=Release
+pmmake --build-tree=demos\lazarus --jobs=8 --mode=Release --rebuild</code></pre>
+        <p>无人值守运行与截图：<code>xxx.exe --auto=8 --mode=raster --theme=learn</code>（<code>--auto=&lt;frames&gt;</code> 为绘制帧数，输出 <code>_screen.png</code> 1440×900、<code>_run.log</code>、<code>_data.json</code>）。296 ScriptChart 需先把 <code>_296_ScriptChart_Overview/data/</code> 下 CSV 与 <code>.chart</code> 复制到 exe 同目录；Delphi 用 <code>--snapshot-all &lt;目录&gt; --theme learn --mode raster</code> 导出 14 页，Lazarus 用 <code>--export-all=&lt;目录&gt; --theme learn --mode raster</code>。</p>
+      </section>
+
+      <section class="content-card" aria-labelledby="fit-title">
+        <h2 id="fit-title">适用场景、验证口径与边界</h2>
+        <div class="two-col">
+          <div class="mini-panel"><h3>适合使用</h3><ul class="clean"><li>纯 Pascal 的数据可视化、图表看板与报表出图：折线/柱/堆叠/饼/环/散点/箱线/蜡烛/热力图/ROC/误差棒与 3D/效果系列。</li><li>用脚本批量生成流程图或图表文档：文本脚本 → 自动布局 → 流程图或真实图表；支持中文标签与 CSV 数据。</li><li>离线/服务器端纯软光栅出图：<code>--mode=raster</code> 不依赖 GPU 与 OpenGL 驱动。</li><li>需要图像处理与 CV 能力随库分发：MemoryRaster 编解码 + 60 单元 CVTool 与图表共用同一条绘制栈。</li><li>Delphi 与 Lazarus 双工具链共享同一套图表与渲染源码。</li></ul></div>
+          <div class="mini-panel"><h3>边界与限制（如实披露）</h3><ul class="clean"><li><strong>仅 Windows x64 验证</strong>：Delphi 37（17/17 演示）与 FPC 3.2.2 / Lazarus 4.8（18/18 演示）全量重建通过；Linux / macOS、VCL 窗口与硬件 OpenGL 路径未逐一验证。</li><li>34 台以 <code>--auto=8</code> 运行正常退出；Delphi 296 无 <code>--auto</code>，用 <code>--snapshot-all</code> 逐页验证 14 页（CSV 页 4 行 2 序列、容错页 3 条警告仍出图）；297 Camera Lab 仅存在于 Lazarus 套件。</li><li><strong>命名未改</strong>：保留 Z.* 原名原类名；构建机缺少 PascalRewriteModelCli / PRP，空规则身份任务单仅留档未实跑。</li><li>许可与残余风险：GPL-3.0-or-later；内置位图字体 4 文件原始许可未留档，<code>Z.Cipher.imp_TSerpent.inc</code> 参考 Serpent 官方实现无单独许可、MARS/Twofish/RC6 未逐一追溯；详见仓库 <code>THIRD_PARTY_NOTICES.md</code> 与 README 风险自评清单。</li><li>未纳入 H.264/H.265、FFmpeg、MiniAudio、MP3/AAC/FLAC/Opus、BASS、Nav、RULE 等非 Chart 模块；<code>Z.Sound.pas</code> 只是无后端门面且未被 demo 引用；Chart.Learn 仅作绘图辅助，不附带准确性担保。</li></ul></div>
+        </div>
+      </section>
+
+      <section class="content-card" aria-labelledby="kw-title">
+        <h2 id="kw-title">技术关键词</h2>
+        <p>以下关键词对应项目的处理能力、模块范围、目标编译器与生态标签。</p>
+        <div class="pill-row keywords"><span class="pill">Z-Chart</span><span class="pill">Chart 图表引擎</span><span class="pill">ScriptChart</span><span class="pill">流程图</span><span class="pill">图表脚本</span><span class="pill">数据可视化</span><span class="pill">TChart</span><span class="pill">3D 图表</span><span class="pill">热力图</span><span class="pill">ROC</span><span class="pill">蜡烛图</span><span class="pill">DrawEngine</span><span class="pill">UI 体系</span><span class="pill">MemoryRaster</span><span class="pill">光栅引擎</span><span class="pill">CVTool</span><span class="pill">AGG</span><span class="pill">AggPasMod</span><span class="pill">JPEG-LS</span><span class="pill">PNG</span><span class="pill">JPEG</span><span class="pill">WebP</span><span class="pill">FMX</span><span class="pill">VCL</span><span class="pill">LCL</span><span class="pill">OpenGL</span><span class="pill">Object Pascal</span><span class="pill">Delphi</span><span class="pill">FPC</span><span class="pill">Lazarus</span><span class="pill">GPL-3.0-or-later</span><span class="pill">Z 体系</span></div>
+      </section>
+    </div>
+
+    <aside>
+      <section class="side-card" aria-labelledby="facts-title">
+        <h2 id="facts-title">关键信息</h2>
+        <dl class="fact-list"><div><dt>版本</dt><dd>v1.0.0（2026-12-21），tag/Release <code>v1.0.0</code> → <code>78d4efb</code></dd></div><div><dt>代码许可</dt><dd>GPL-3.0-or-later（第三方许可见 <code>LICENSES/</code> 与 <code>THIRD_PARTY_NOTICES.md</code>）</dd></div><div><dt>命名空间</dt><dd>保留母体原名 <code>Z.*</code>（<code>src/</code> 与 <code>dep/</code> 均未改名）</dd></div><div><dt>规模</dt><dd>全树 834 文件 / 81.7 MB；<code>src/</code> 360 文件（214,001 行）；<code>dep/</code> 163 文件（242,892 行）</dd></div><div><dt>演示工程</dt><dd>35 台：Delphi 17（280–296）+ Lazarus 18（280–297）；62 张 1440×900 实拍截图</dd></div><div><dt>验证工具链</dt><dd>Delphi 37.0（Win64）；FPC 3.2.2 + Lazarus 4.8（Windows x64）</dd></div><div><dt>验证结果</dt><dd>全量重建 Delphi 17/17、Lazarus 18/18；34 台自动运行退出；296 共 14 页逐页验证</dd></div><div><dt>数据源</dt><dd><code>source-data/</code>：CodeBuilder 10 规则 <code>.code_cfg</code>、洁净覆盖层、PRP 空规则 <code>job.json</code></dd></div></dl>
+      </section>
+      <section class="side-card" style="margin-top:18px" aria-labelledby="links-title">
+        <h2 id="links-title">仓库与文档</h2>
+        <div class="link-list"><a href="https://github.com/PassByYou888/Z-Chart" rel="noopener"><span>GitHub 仓库</span><span>↗</span></a>
+        <a href="https://github.com/PassByYou888/Z-Chart/releases/tag/v1.0.0" rel="noopener"><span>Release v1.0.0</span><span>↗</span></a>
+        <a href="https://github.com/PassByYou888/Z-Chart/blob/main/README.md" rel="noopener"><span>README 中文（含 62 张截图）</span><span>↗</span></a>
+        <a href="https://github.com/PassByYou888/Z-Chart/blob/main/README_en.md" rel="noopener"><span>README English</span><span>↗</span></a>
+        <a href="https://github.com/PassByYou888/Z-Chart/blob/main/llms.txt" rel="noopener"><span>llms.txt 索引</span><span>↗</span></a>
+        <a href="https://github.com/PassByYou888/Z-Chart/blob/main/docs/README.md" rel="noopener"><span>docs 文档</span><span>↗</span></a>
+        <a href="https://github.com/PassByYou888/Z-Chart/blob/main/docs/build-and-verify.md" rel="noopener"><span>构建与验证记录</span><span>↗</span></a>
+        <a href="https://github.com/PassByYou888/Z-Chart/blob/main/docs/module-map.md" rel="noopener"><span>单元地图</span><span>↗</span></a>
+        <a href="https://github.com/PassByYou888/Z-Chart/blob/main/THIRD_PARTY_NOTICES.md" rel="noopener"><span>THIRD_PARTY_NOTICES</span><span>↗</span></a>
+        <a href="https://github.com/PassByYou888/Z-Chart/blob/main/LICENSE" rel="noopener"><span>LICENSE</span><span>↗</span></a></div>
+      </section>
+      <section class="side-card" style="margin-top:18px" aria-labelledby="related-title">
+        <h2 id="related-title">同站项目</h2>
+        <div class="link-list"><a href="gameware.html"><span>zGameWare · 纯 Object Pascal 游戏引擎与多媒体技术栈</span><span>→</span></a><a href="znlp.html"><span>Z-NLP · 纯 Pascal 中文自然语言处理 + GBK 工具箱</span><span>→</span></a><a href="znetv2.html"><span>ZNetV2 · 纯 Pascal 网络与分布式应用内核</span><span>→</span></a><a href="z-mp3.html"><span>Z-MP3 · 纯 Pascal MP3 编解码库</span><span>→</span></a><a href="z-flac.html"><span>Z-FLAC · 纯 Pascal 原生 FLAC 无损编解码库</span><span>→</span></a><a href="z-opus.html"><span>Z-Opus · 纯 Pascal CELT-only Opus 与 Ogg Opus 库</span><span>→</span></a><a href="z-aac.html"><span>Z-AAC · 纯 Pascal AAC-LC 编解码库</span><span>→</span></a></div>
+      </section>
+    </aside>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>© 2026 老张 · Z Libraries 公开索引站 · 最新内容以各 GitHub 仓库为准</div>
+    <div class="footer-links">
+      <a href="index.html">首页</a>
+      <a href="sitemap.xml">Sitemap</a>
+      <a href="llms.txt">llms.txt</a>
+      <a href="https://github.com/PassByYou888/PassByYou888.github.io" rel="noopener">站点源码</a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
