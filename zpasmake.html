@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Z-PasMake（pmmake）— 纯 Object Pascal 的工程文件生成与构建驱动 | Z Libraries</title>
+  <meta name="description" content="Z-PasMake（pmmake）是面向 Object Pascal 的类 CMake 工具：用一份 .pms 脚本生成 Delphi .dproj 与 Lazarus/FPC .lpi 原生工程文件并直接调用编译器构建；新增脚本 tester 生成与 pmmake --tester 静默编译检查，只编译不运行，MIT 许可。">
+  <meta name="keywords" content="Z-PasMake, pmmake, Pascal Make, PascalMake, CMake, Object Pascal, Delphi, dproj, dpr, Lazarus, FPC, lpi, lpr, lazbuild, msbuild, 工程文件生成, 构建驱动, 编译检查, compile-only tester, tester, 零外部依赖, 开源, MIT">
+  <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
+  <link rel="canonical" href="https://passbyyou888.github.io/zpasmake.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:site_name" content="Z Libraries">
+  <meta property="og:title" content="Z-PasMake（pmmake）— 纯 Object Pascal 的工程文件生成与构建驱动">
+  <meta property="og:description" content="用一份 .pms 脚本生成 Delphi .dproj 与 Lazarus/FPC .lpi，并可调用 msbuild/lazbuild 构建；支持 compile-only tester 与 pmmake --tester 静默编译验证，只编译不运行。">
+  <meta property="og:url" content="https://passbyyou888.github.io/zpasmake.html">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Z-PasMake（pmmake）— 工程文件生成与构建驱动">
+  <meta name="twitter:description" content="Object Pascal 的类 CMake 工具：.pms 生成 dproj/lpi、调用 msbuild/lazbuild 构建；支持只编译不运行的 tester 自动生成与 --tester 静默验证；MIT。">
+  <link rel="stylesheet" href="style.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"Z-PasMake","alternateName":["pmmake","Pascal Make"],"description":"Z-PasMake（pmmake）是面向 Object Pascal 的类 CMake 工程文件生成器与构建驱动：.pms 脚本生成 Delphi .dproj/.dpr 与 Lazarus/FPC .lpi/.lpr，写入相对路径，可直接调用 msbuild/lazbuild 构建；支持脚本 tester 自动生成与 pmmake --tester=<dir> 静默编译检查（只编译不运行，自清理），MIT 许可。","url":"https://passbyyou888.github.io/zpasmake.html","codeRepository":"https://github.com/PassByYou888/Z-PasMake","programmingLanguage":"Object Pascal","runtimePlatform":["Windows x64","Delphi","Free Pascal","Lazarus"],"author":{"@type":"Person","name":"老张","url":"https://github.com/PassByYou888"},"isPartOf":{"@type":"WebSite","name":"Z Libraries","url":"https://passbyyou888.github.io/"},"keywords":"Z-PasMake, pmmake, Pascal Make, Object Pascal, Delphi, FPC, Lazarus, dproj, lpi, lazbuild, msbuild, build tool, compile-only tester, MIT","license":"https://github.com/PassByYou888/Z-PasMake/blob/main/LICENSE"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Z Libraries","item":"https://passbyyou888.github.io/"},{"@type":"ListItem","position":2,"name":"Z-PasMake","item":"https://passbyyou888.github.io/zpasmake.html"}]}</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html" aria-label="Z Libraries 首页">
+      <span class="brand-mark" aria-hidden="true">Z</span>
+      <span>Z Libraries</span>
+    </a>
+    <nav class="nav" aria-label="主导航">
+      <a href="index.html">全部项目</a>
+      <a href="z-mp3.html">Z-MP3</a><a href="z-flac.html">Z-FLAC</a><a href="z-opus.html">Z-Opus</a><a href="z-aac.html">Z-AAC</a><a href="znetv2.html">ZNetV2</a><a href="znlp.html">Z-NLP</a><a href="gameware.html">zGameWare</a><a href="zpasmake.html">Z-PasMake</a><a href="zchart.html">Z-Chart</a><a href="zvision.html">zVision</a>
+      <a href="https://github.com/PassByYou888" rel="noopener">GitHub ↗</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <div class="wrap breadcrumbs" aria-label="面包屑"><a href="index.html">Z Libraries</a> / Z-PasMake</div>
+  <section class="project-hero">
+    <div class="wrap">
+      <h1>Z-PasMake（pmmake）</h1>
+      <p class="project-sub">面向 Object Pascal 的类 CMake 工程文件生成器与构建驱动</p>
+      <p class="lead">同一个项目，一份 <code>.pms</code> 脚本：生成 Delphi 的 <code>.dpr</code> + <code>.dproj</code> 与 Lazarus/FPC 的 <code>.lpr</code> + <code>.lpi</code>，然后直接调用 <code>msbuild</code> / <code>lazbuild</code> 编译。所有写进工程文件的路径都相对工程文件自身，仓库自包含可整体搬迁。<strong>新增 compile-only tester</strong>：脚本可控制生成 tester 工程，或一条 <code>pmmake --tester=&lt;dir&gt;</code> 在后台静默生成、编译、清理——<strong>只编译，从不运行</strong>。</p>
+      <div class="meta-row"><span class="pill green">MIT</span><span class="pill blue">Delphi + FPC / Lazarus</span><span class="pill amber">自包含零外部依赖</span><span class="pill">只编译不运行</span><span class="pill">相对路径 · 可搬迁</span></div>
+    </div>
+  </section>
+
+  <div class="wrap project-layout">
+    <div>
+      <article class="content-card">
+        <h2>项目概述</h2>
+        <p>手写 <code>.dproj</code> 和 <code>.lpi</code> 容易出现绝对路径、缺少 namespace、LCL 包漏引、GUID 不稳定等隐蔽问题。Z-PasMake 用一份纯文本 <code>.pms</code> 脚本统一描述源文件、单元搜索路径、编译模式、平台与输出目录，一次生成双工具链工程文件，并可继续调用真实编译器验证构建。支持单项目、多项目共享 <code>defaults</code>、<code>discover</code> 自动发现、<code>--build-tree</code> 整目录并行构建，以及 <code>--doctor</code> 工具链环境门禁。</p>
+        <div class="en-box"><strong>English overview:</strong> Z-PasMake (pmmake) is a CMake-like project generator and build driver for Object Pascal. One <code>.pms</code> script emits Delphi <code>.dpr/.dproj</code> and Lazarus/FPC <code>.lpr/.lpi</code> files with relative paths, and can invoke <code>msbuild</code> or <code>lazbuild</code> directly. It also generates compile-only testers from the script or via <code>pmmake --tester=&lt;dir&gt;</code> (silent temporary generation, compilation and cleanup; never executed). The repository is self-contained and MIT licensed.</div>
+      </article>
+
+      <section class="content-card" aria-labelledby="caps-title">
+        <h2 id="caps-title">核心能力</h2>
+        <ul class="clean">
+          <li><strong>脚本生成双工程：</strong><code>source = 'x.dpr', 'x.lpr'</code> 或 <code>delphi</code>/<code>lazarus</code> 属性决定生成哪一端；<code>kind</code> 支持 <code>console</code> / <code>vcl</code> / <code>fmx</code> / <code>lcl</code>；确定性 GUID、无时间戳，重复生成逐字节一致。</li>
+          <li><strong>编译检查 tester（新）：</strong>脚本写 <code>tester = off|on|both|delphi|lazarus</code>，可指定 <code>testerdir</code> 与 <code>testername</code>，自动生成只含 <code>uses</code> 清单的 console tester（<code>tester.dpr + .dproj</code> / <code>tester.lpr + .lpi</code>）；<code>--build</code> 时随工程一起编译但绝不运行。已有非 pmmake 生成的同名源码会被拒绝覆盖。</li>
+          <li><strong>静默验证模式（新）：</strong><code>pmmake --tester=&lt;dir&gt; [--target=lpi|dproj|both] [--mode=NAME] [--tester-keep]</code> 递归扫描 <code>.pas/.pp</code>，在临时目录 <code>.pmmake_tester_*</code> 生成并编译 tester，默认完成后自动清理；<code>--tester-keep</code> 可保留排查。按目录内 <code>.lfm/.dfm/.fmx</code> 自动选择 LCL/VCL/FMX/console。</li>
+          <li><strong>直接构建：</strong><code>--build</code> 调用 <code>lazbuild</code> / <code>msbuild</code>；<code>--build-tree=&lt;dir&gt; --jobs=N</code> 递归构建整棵树的 <code>.lpi/.dproj</code>；<code>--doctor</code> 探测本机工具链并生成纯文本环境报告。</li>
+          <li><strong>自动发现与矫正：</strong><code>discover</code> 可从源码自动发现工程、生成或矫正已有工程文件；<code>--dry-run</code> 只报告将写什么；<code>--dump</code> 打印解析后的工程模型。</li>
+          <li><strong>自包含与双前端：</strong>命令行共享正文由 FPC 与 Delphi 双编译器编译；另附 LCL 图形前端 <code>pmmake_gui</code>，支持 <code>--preview</code>/<code>--generate</code>/<code>--build</code>/<code>--shot</code> 等无人值守参数。</li>
+        </ul>
+      </section>
+
+      <section class="content-card" aria-labelledby="quick-title">
+        <h2 id="quick-title">快速开始</h2>
+        <p>脚本示例（纯单元库 + 双 tester）：</p>
+        <pre><code>project DemoLib begin
+  kind = console;
+  tester = both;
+  unit = 'src\UnitA.pas', 'src\UnitB.pas';
+  unitpath = 'src';
+  defaultmode = Release;
+end</code></pre>
+        <p>生成并编译 tester：</p>
+        <pre><code>pmmake demo.pms --build --mode=Release</code></pre>
+        <p>不写脚本，直接对源码目录做静默编译检查：</p>
+        <pre><code>pmmake --tester=src --mode=Release
+pmmake --tester=src --target=lpi --mode=Release</code></pre>
+        <p>完整脚本语法、全部属性、命令行与示例见仓库 <a href="https://github.com/PassByYou888/Z-PasMake/blob/main/USAGE.md" rel="noopener">USAGE.md</a> 与 <a href="https://github.com/PassByYou888/Z-PasMake/blob/main/README.md" rel="noopener">README.md</a>。</p>
+      </section>
+
+      <section class="content-card" aria-labelledby="fit-title">
+        <h2 id="fit-title">适用场景、验证口径与边界</h2>
+        <div class="two-col">
+          <div class="mini-panel"><h3>适合使用</h3><ul class="clean"><li>Delphi 与 Lazarus/FPC 双工具链共用一套源码描述，成批生成或矫正工程文件。</li><li>开源仓库与示例集需要一键验证“能否被 Delphi / FPC 编译”，tester 只编译不运行，不会触发程序副作用。</li><li>纯单元库没有主程序入口，也能通过 tester 做编译回归。</li><li>CI / 本地守门：<code>pmmake --tester=&lt;dir&gt;</code> 失败返回非零退出码，成功自动清理临时文件。</li></ul></div>
+          <div class="mini-panel"><h3>边界与限制（如实披露）</h3><ul class="clean"><li>tester 只验证编译与链接，不执行代码、不替代单元测试；运行期行为仍需真实测试。</li><li>静默模式依赖本机已安装的工具链；缺少某一端时记 skipped，不会假报为该端编译通过。</li><li>静默模式默认扫描目录下全部 <code>.pas/.pp</code>，混有平台专属或依赖外部路径的单元时可能失败，可用脚本显式列单元或只针对目标 <code>src</code> 目录。</li><li>本机验证以 Windows x64 的 Delphi 37.0 与 FPC 3.2.2 / Lazarus 4.8 为主；其他平台与编译器版本需实测。</li><li>许可：MIT；仓库内 PM 基础库与工具源码同仓分发。</li></ul></div>
+        </div>
+      </section>
+
+      <section class="content-card" aria-labelledby="kw-title">
+        <h2 id="kw-title">技术关键词</h2>
+        <p>以下关键词对应工具能力、目标工具链与使用场景。</p>
+        <div class="pill-row keywords"><span class="pill">Z-PasMake</span><span class="pill">pmmake</span><span class="pill">Pascal Make</span><span class="pill">CMake 风格</span><span class="pill">工程文件生成</span><span class="pill">构建驱动</span><span class="pill">dproj</span><span class="pill">dpr</span><span class="pill">lpi</span><span class="pill">lpr</span><span class="pill">lazbuild</span><span class="pill">msbuild</span><span class="pill">compile-only tester</span><span class="pill">静默编译验证</span><span class="pill">相对路径</span><span class="pill">discover</span><span class="pill">build-tree</span><span class="pill">doctor</span><span class="pill">Object Pascal</span><span class="pill">Delphi</span><span class="pill">FPC</span><span class="pill">Lazarus</span><span class="pill">MIT</span></div>
+      </section>
+    </div>
+
+    <aside>
+      <section class="side-card" aria-labelledby="facts-title">
+        <h2 id="facts-title">关键信息</h2>
+        <dl class="fact-list"><div><dt>项目</dt><dd>Z-PasMake（命令 <code>pmmake</code>）</dd></div><div><dt>许可</dt><dd>MIT</dd></div><div><dt>工具链</dt><dd>Delphi（<code>.dproj</code> / msbuild）；Lazarus + FPC（<code>.lpi</code> / lazbuild）</dd></div><div><dt>前端</dt><dd>命令行 <code>pmmake</code>（FPC + Delphi 双版本）+ LCL 图形前端 <code>pmmake_gui</code></dd></div><div><dt>tester 语法</dt><dd><code>tester = off|on|both|delphi|lazarus</code>，可选 <code>testerdir</code>、<code>testername</code></dd></div><div><dt>静默验证</dt><dd><code>pmmake --tester=&lt;dir&gt; [--target=lpi|dproj|both] [--mode=NAME] [--tester-keep]</code></dd></div><div><dt>行为边界</dt><dd>tester 只生成与编译，不运行；默认清理 <code>.pmmake_tester_*</code> 临时目录</dd></div><div><dt>验证</dt><dd>Delphi 37.0 Win64 + FPC 3.2.2 / Lazarus 4.8；显式/静默/自定义目录/失败退出码均已实测</dd></div></dl>
+      </section>
+      <section class="side-card" style="margin-top:18px" aria-labelledby="links-title">
+        <h2 id="links-title">仓库与文档</h2>
+        <div class="link-list"><a href="https://github.com/PassByYou888/Z-PasMake" rel="noopener"><span>GitHub 仓库</span><span>↗</span></a>
+        <a href="https://github.com/PassByYou888/Z-PasMake/blob/main/README.md" rel="noopener"><span>README 中文</span><span>↗</span></a>
+        <a href="https://github.com/PassByYou888/Z-PasMake/blob/main/README_en.md" rel="noopener"><span>README English</span><span>↗</span></a>
+        <a href="https://github.com/PassByYou888/Z-PasMake/blob/main/USAGE.md" rel="noopener"><span>使用指南 USAGE.md</span><span>↗</span></a>
+        <a href="https://github.com/PassByYou888/Z-PasMake/blob/main/BUILD.md" rel="noopener"><span>构建文档 BUILD.md</span><span>↗</span></a>
+        <a href="https://github.com/PassByYou888/Z-PasMake/blob/main/llms.txt" rel="noopener"><span>llms.txt 索引</span><span>↗</span></a>
+        <a href="https://github.com/PassByYou888/Z-PasMake/blob/main/LICENSE" rel="noopener"><span>LICENSE</span><span>↗</span></a></div>
+      </section>
+      <section class="side-card" style="margin-top:18px" aria-labelledby="related-title">
+        <h2 id="related-title">同站项目</h2>
+        <div class="link-list"><a href="znlp.html"><span>Z-NLP · 纯 Pascal 中文自然语言处理 + GBK 工具箱</span><span>→</span></a><a href="znetv2.html"><span>ZNetV2 · 纯 Pascal 网络与分布式应用内核</span><span>→</span></a><a href="zchart.html"><span>Z-Chart · 纯 Object Pascal 图表与脚本图表栈</span><span>→</span></a><a href="gameware.html"><span>zGameWare · 纯 Object Pascal 游戏引擎与多媒体技术栈</span><span>→</span></a><a href="zvision.html"><span>zVision · 纯 Object Pascal 视觉库</span><span>→</span></a><a href="z-mp3.html"><span>Z-MP3 · 纯 Pascal MP3 编解码库</span><span>→</span></a></div>
+      </section>
+    </aside>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>© 2026 老张 · Z Libraries 公开索引站 · 最新内容以各 GitHub 仓库为准</div>
+    <div class="footer-links">
+      <a href="index.html">首页</a>
+      <a href="sitemap.xml">Sitemap</a>
+      <a href="llms.txt">llms.txt</a>
+      <a href="https://github.com/PassByYou888/PassByYou888.github.io" rel="noopener">站点源码</a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

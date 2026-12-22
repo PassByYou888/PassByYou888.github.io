@@ -55,6 +55,12 @@ Author: 老张 (https://github.com/PassByYou888)
   - Source record: https://github.com/PassByYou888/zVision/blob/master/source-data/README.md
   - Third-party notices: https://github.com/PassByYou888/zVision/blob/master/THIRD_PARTY_NOTICES.md
 
+- [Z-PasMake（pmmake）— 面向 Object Pascal 的工程文件生成与构建驱动](https://passbyyou888.github.io/zpasmake.html): Z-PasMake（pmmake）用一份 .pms 脚本生成 Delphi 的 .dpr/.dproj 与 Lazarus/FPC 的 .lpr/.lpi，所有路径相对工程文件自身，仓库自包含可搬迁；支持直接调用 msbuild/lazbuild 构建、discover 自动发现与 --build-tree 整目录并行构建。新增 compile-only tester：脚本写 tester = off|on|both|delphi|lazarus（可选 testerdir/testername）自动生成 tester 工程，或一条 pmmake --tester=<dir> [--target=lpi|dproj|both] [--tester-keep] 在临时目录静默生成、编译、清理——只编译从不运行。MIT 许可。
+  - Repository: https://github.com/PassByYou888/Z-PasMake
+  - Documentation: https://github.com/PassByYou888/Z-PasMake/blob/main/USAGE.md
+  - LLM index: https://github.com/PassByYou888/Z-PasMake/blob/main/llms.txt
+  - Build guide: https://github.com/PassByYou888/Z-PasMake/blob/main/BUILD.md
+
 ## Notes
 
 - Each project is an independent source-copyable library; see the repository README, docs and LICENSE for authoritative details.
@@ -63,4 +69,5 @@ Author: 老张 (https://github.com/PassByYou888)
 - zGameWare is licensed GPL-3.0-or-later; its BASS binaries are proprietary and optional, codec standards involve patent pools, and its demos were compile-verified on Windows x64 with Delphi 37 and FPC 3.2.2 / Lazarus 4.8 (203/203 and 242/242 projects built; not run one by one). See the repository README and THIRD_PARTY_NOTICES before use.
 - Z-Chart is licensed GPL-3.0-or-later and keeps the original Z.* unit names. Verified on Windows x64 with Delphi 37 (17/17 demos) and FPC 3.2.2 / Lazarus 4.8 (18/18 demos); 34 demos ran headless and demo 296 was checked page by page (14 pages). Linux/macOS, VCL windows and hardware OpenGL were not individually verified; see the repository README and THIRD_PARTY_NOTICES for font and legacy-cipher notes.
 - zVision is licensed GPL-3.0, keeps original Z.* unit names, and deliberately contains no audio support and no MediaKit (no MiniAudio, BASS, Z.Sound, SoundInterface or FFmpeg player units). Its demos were compile-verified on Windows x64 only (Delphi 37 199/199, FPC 3.2.2 / Lazarus 220/220; screenshots come from earlier runs on the source demo drives); FFmpeg 9.0.2 shared libraries are Release v1.0.0 assets; H.264/H.265 involve patent pools. See the repository README and THIRD_PARTY_NOTICES.
+- Z-PasMake (pmmake) is a CMake-like project generator and build driver for Object Pascal: one .pms script writes Delphi .dproj and Lazarus/FPC .lpi with relative paths and can invoke msbuild/lazbuild. Compile-only testers are generated from the script or via pmmake --tester=<dir> and are never executed; MIT licensed.
 - This site is a discovery index. It does not replace repository documentation, source code, verification notes or license terms.
