@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>zExpression — 纯 Object Pascal 动态表达式与非线性流程引擎 | Z Libraries</title>
+  <meta name="description" content="zExpression 是纯 Object Pascal 的动态表达式与非线性流程引擎：内置词法/语法解析、OpCode 运行时、向量与矩阵求值、可挂起恢复的序列脚本与异步回调池，支持 Lazarus/FPC 与 Delphi；含 8 个 Lazarus/FPC 演示、1 个 Delphi 兼容演示与 FPC 自测，MIT 许可。">
+  <meta name="keywords" content="zExpression, Object Pascal, 动态表达式, 表达式求值, 表达式解析, 公式引擎, 非线性流程, 流程引擎, 脚本引擎, OpCode, 向量矩阵, 异步回调池, 线程池, 主循环, Delphi, FPC, Free Pascal, Lazarus, 纯源码, 零外部 DLL, MIT">
+  <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
+  <link rel="canonical" href="https://passbyyou888.github.io/zexpression.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:site_name" content="Z Libraries">
+  <meta property="og:title" content="zExpression — 纯 Object Pascal 动态表达式与非线性流程引擎">
+  <meta property="og:description" content="纯 Object Pascal 表达式与非线性流程引擎：解析、OpCode 运行时、向量与矩阵求值、可挂起恢复的序列脚本、异步回调池；支持 Lazarus/FPC 与 Delphi，MIT 许可。">
+  <meta property="og:url" content="https://passbyyou888.github.io/zexpression.html">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="zExpression — 动态表达式与非线性流程引擎">
+  <meta name="twitter:description" content="纯 Object Pascal 动态表达式与非线性流程引擎：表达式解析与求值、向量矩阵、可恢复的序列流程、异步回调池；8 个 Lazarus/FPC demo + 1 个 Delphi 兼容 demo；MIT。">
+  <link rel="stylesheet" href="style.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"zExpression","alternateName":["Z.Expression","zExpression engine"],"description":"zExpression 是纯 Object Pascal 的动态表达式与非线性流程引擎：内置词法/语法解析、OpCode 运行时、向量与矩阵求值、可挂起恢复的序列脚本与异步回调池，支持 Lazarus/FPC 与 Delphi；含 8 个 Lazarus/FPC 演示、1 个 Delphi 兼容演示与 FPC 自测，MIT 许可。","url":"https://passbyyou888.github.io/zexpression.html","codeRepository":"https://github.com/PassByYou888/zExpression","programmingLanguage":"Object Pascal","runtimePlatform":["Windows x64","Delphi","Free Pascal","Lazarus"],"author":{"@type":"Person","name":"老张","url":"https://github.com/PassByYou888"},"isPartOf":{"@type":"WebSite","name":"Z Libraries","url":"https://passbyyou888.github.io/"},"keywords":"zExpression, Object Pascal, dynamic expression, expression evaluator, expression parser, non-linear flow, script engine, opcode, vector matrix, async callback pool, Delphi, FPC, Lazarus, MIT","license":"https://github.com/PassByYou888/zExpression/blob/master/LICENSE"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Z Libraries","item":"https://passbyyou888.github.io/"},{"@type":"ListItem","position":2,"name":"zExpression","item":"https://passbyyou888.github.io/zexpression.html"}]}</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html" aria-label="Z Libraries 首页">
+      <span class="brand-mark" aria-hidden="true">Z</span>
+      <span>Z Libraries</span>
+    </a>
+    <nav class="nav" aria-label="主导航">
+      <a href="index.html">全部项目</a>
+      <a href="z-mp3.html">Z-MP3</a><a href="z-flac.html">Z-FLAC</a><a href="z-opus.html">Z-Opus</a><a href="z-aac.html">Z-AAC</a><a href="znetv2.html">ZNetV2</a><a href="znlp.html">Z-NLP</a><a href="gameware.html">zGameWare</a><a href="zpasmake.html">Z-PasMake</a><a href="zexpression.html">zExpression</a><a href="zchart.html">Z-Chart</a><a href="zvision.html">zVision</a>
+      <a href="https://github.com/PassByYou888" rel="noopener">GitHub ↗</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <div class="wrap breadcrumbs" aria-label="面包屑"><a href="index.html">Z Libraries</a> / zExpression</div>
+  <section class="project-hero">
+    <div class="wrap">
+      <h1>zExpression</h1>
+      <p class="project-sub">纯 Object Pascal 的动态表达式与非线性流程引擎</p>
+      <p class="lead">把公式、条件与多阶段流程变成可嵌入 Pascal 工程的运行时：<strong>表达式解析与求值、OpCode 执行、向量与矩阵结果、可挂起/恢复的序列脚本、主循环回调与后台线程投递</strong>。仓库自带表达式内核与所需 Z 系支撑单元闭包，可直接复制到 Lazarus/FPC 或 Delphi 工程中；MIT 许可。</p>
+      <div class="meta-row"><span class="pill green">MIT</span><span class="pill blue">Lazarus / FPC + Delphi</span><span class="pill amber">纯源码闭包</span><span class="pill">8 个 FPC 演示 + 1 个 Delphi 演示</span><span class="pill">FPC 自测 39/39</span></div>
+    </div>
+  </section>
+
+  <div class="wrap project-layout">
+    <div>
+      <article class="content-card">
+        <h2>项目概述</h2>
+        <p>zExpression 不是只做字符串拼接的表达式包装器，而是一套面向宿主程序的小型执行内核：<code>EvaluateExpressionValue</code> 负责动态求值，<code>TOpCustomRunTime</code> 把业务变量与领域函数注册进运行时，<code>TExpression_Sequence</code> 与 <code>TOpCode_NonLinear_Pool</code> 把脚本生命周期交给宿主主循环推进，必要时再把线程计算结果安全投递回来。它适合嵌入参数化公式、规则条件、自动化流程和带界面的调试工具。</p>
+        <div class="en-box"><strong>English overview:</strong> zExpression is a pure Object Pascal dynamic expression and non-linear flow engine. It provides runtime expression parsing and evaluation, opcode execution, vector and matrix results, resumable multi-line sequences driven by the host loop, and an async callback pool that can post worker-thread results back to the main thread. The repository ships its expression core and required Z support-unit closure for drop-in copying into Lazarus/FPC or Delphi projects; MIT licensed.</div>
+      </article>
+
+      <section class="content-card" aria-labelledby="caps-title">
+        <h2 id="caps-title">核心能力</h2>
+        <ul class="clean">
+          <li><strong>动态表达式求值：</strong><code>EvaluateExpressionValue</code> 支持算术、括号、幂、<code>div</code> / <code>mod</code>、三角函数、<code>Power</code>、<code>Sqrt</code>、<code>Sqr</code>、<code>Clamp</code>、<code>IfThen</code>、字符串拼接与位运算等常用能力，表达式可在运行时解析并缓存。</li>
+          <li><strong>自定义运行时：</strong>派生 <code>TOpCustomRunTime</code>，用 <code>RegOpM</code> 注册宿主变量与领域函数，把业务状态绑定进表达式；变量更新后再次求值即可得到新结果。</li>
+          <li><strong>向量与矩阵：</strong><code>EvaluateExpressionVector</code> 用分号分隔多条表达式并返回向量；<code>EvaluateExpressionMatrix(W, H, Expr)</code> 按行优先组织为矩阵。</li>
+          <li><strong>可暂停的非线性流程：</strong><code>TExpression_Sequence</code> 支持多行脚本、<code>Do_Begin</code> / <code>Do_End</code> 挂起与恢复，由宿主在主循环中调用 <code>Progress</code> 推进，不要求所有步骤一次跑完。</li>
+          <li><strong>异步回调与线程：</strong><code>TOpCode_NonLinear_Pool</code> 与 <code>TThreadPost</code> 支持异步回调池与后台线程执行，并把结果安全投递回主循环。</li>
+          <li><strong>自包含交付：</strong><code>src/</code> 共 86 个文件（34 个 <code>.pas</code>、48 个 <code>.inc</code> 及配套汇编/目标文件），不依赖外部 DLL；含 8 个 Lazarus/FPC 控制台与 LCL 演示、1 个 Delphi 兼容演示、<code>pmmake.pms</code> 和 FPC 自测程序。</li>
+        </ul>
+      </section>
+
+      <section class="content-card" aria-labelledby="quick-title">
+        <h2 id="quick-title">快速开始</h2>
+        <p>最小表达式求值：</p>
+        <pre><code>uses
+  SysUtils, Variants, Z.Expression;
+
+begin
+  WriteLn(VarToStr(EvaluateExpressionValue(
+    'Sin(PI / 2) * 10 + Sqrt(144) + Max(3, 9, 4)')));
+end.</code></pre>
+        <p>生成工程并构建全部演示与自测：</p>
+        <pre><code>pmmake pmmake.pms
+pmmake pmmake.pms --build --mode=Release
+bin\zExpressionSelfTest.exe</code></pre>
+        <p>完整 API、运行时扩展、序列流程与异步回调示例见仓库 <a href="https://github.com/PassByYou888/zExpression/blob/master/README.md" rel="noopener">README.md</a> 与 <a href="https://github.com/PassByYou888/zExpression/blob/master/llms.txt" rel="noopener">llms.txt</a>。</p>
+      </section>
+
+      <section class="content-card" aria-labelledby="fit-title">
+        <h2 id="fit-title">适用场景、验证口径与边界</h2>
+        <div class="two-col">
+          <div class="mini-panel"><h3>适合使用</h3><ul class="clean"><li>软件里需要让用户配置数学公式、校验规则或条件表达式，并在运行时重新求值。</li><li>用 Pascal 编写由主循环驱动的多阶段流程，需要可暂停、可恢复并观察中间状态。</li><li>在后台线程批量计算表达式，再把结果安全投递回主线程更新界面。</li><li>需要一个能同时被 Lazarus/FPC 与 Delphi 工程引用的轻量表达式运行时。</li></ul></div>
+          <div class="mini-panel"><h3>边界与限制（如实披露）</h3><ul class="clean"><li>它是表达式与流程运行时，不是完整的通用编程语言或编译器；内置能力以仓库 README / 源码为准。</li><li>当前验证平台为 Windows x64：FPC 3.2.2 / Lazarus 与 Delphi 37 均完成编译与演示运行；Linux 与 macOS 尚未实测。</li><li>两个 LCL 图形演示（Expression Inspector、Non-Linear Flow Studio）提供 Windows 实拍截图；界面表现需按目标平台再验收。</li><li>仓库携带的第三方组件与归属提示见 <code>THIRD_PARTY_NOTICES.md</code>；项目整体为 MIT 许可。</li></ul></div>
+        </div>
+      </section>
+
+      <section class="content-card" aria-labelledby="kw-title">
+        <h2 id="kw-title">技术关键词</h2>
+        <p>以下关键词对应表达式求值、非线性流程与双编译器集成能力。</p>
+        <div class="pill-row keywords"><span class="pill">zExpression</span><span class="pill">Z.Expression</span><span class="pill">动态表达式</span><span class="pill">表达式求值</span><span class="pill">表达式解析</span><span class="pill">公式引擎</span><span class="pill">非线性流程</span><span class="pill">流程引擎</span><span class="pill">脚本引擎</span><span class="pill">OpCode</span><span class="pill">向量与矩阵</span><span class="pill">序列脚本</span><span class="pill">异步回调池</span><span class="pill">线程池</span><span class="pill">主循环回调</span><span class="pill">Object Pascal</span><span class="pill">Delphi</span><span class="pill">FPC</span><span class="pill">Lazarus</span><span class="pill">纯源码</span><span class="pill">MIT</span></div>
+      </section>
+    </div>
+
+    <aside>
+      <section class="side-card" aria-labelledby="facts-title">
+        <h2 id="facts-title">关键信息</h2>
+        <dl class="fact-list"><div><dt>项目</dt><dd>zExpression（单元命名空间 <code>Z.Expression</code>）</dd></div><div><dt>许可</dt><dd>MIT</dd></div><div><dt>源码闭包</dt><dd>86 文件：34 个 <code>.pas</code>、48 个 <code>.inc</code> 及配套汇编/目标文件</dd></div><div><dt>演示</dt><dd>8 个 Lazarus/FPC 演示（含 2 个 LCL 界面）+ 1 个 Delphi 兼容演示</dd></div><div><dt>自测</dt><dd>FPC 自测 <code>passed=39 failed=0</code></dd></div><div><dt>验证</dt><dd>Windows x64：FPC 3.2.2 / Lazarus 与 Delphi 37 实测</dd></div><div><dt>平台边界</dt><dd>Linux / macOS 尚未实测；仓库如实标注</dd></div></dl>
+      </section>
+      <section class="side-card" style="margin-top:18px" aria-labelledby="links-title">
+        <h2 id="links-title">仓库与文档</h2>
+        <div class="link-list"><a href="https://github.com/PassByYou888/zExpression" rel="noopener"><span>GitHub 仓库</span><span>↗</span></a>
+        <a href="https://gitee.com/passbyyou888/zExpression" rel="noopener"><span>Gitee 镜像仓库</span><span>↗</span></a>
+        <a href="https://github.com/PassByYou888/zExpression/blob/master/README.md" rel="noopener"><span>README 中文</span><span>↗</span></a>
+        <a href="https://github.com/PassByYou888/zExpression/blob/master/README_en.md" rel="noopener"><span>README English</span><span>↗</span></a>
+        <a href="https://github.com/PassByYou888/zExpression/blob/master/llms.txt" rel="noopener"><span>llms.txt 索引</span><span>↗</span></a>
+        <a href="https://github.com/PassByYou888/zExpression/blob/master/THIRD_PARTY_NOTICES.md" rel="noopener"><span>THIRD_PARTY_NOTICES</span><span>↗</span></a>
+        <a href="https://github.com/PassByYou888/zExpression/blob/master/LICENSE" rel="noopener"><span>LICENSE</span><span>↗</span></a></div>
+      </section>
+      <section class="side-card" style="margin-top:18px" aria-labelledby="related-title">
+        <h2 id="related-title">同站项目</h2>
+        <div class="link-list"><a href="zpasmake.html"><span>Z-PasMake · Object Pascal 工程文件生成与构建驱动</span><span>→</span></a><a href="znlp.html"><span>Z-NLP · 纯 Pascal 中文自然语言处理 + GBK 工具箱</span><span>→</span></a><a href="znetv2.html"><span>ZNetV2 · 纯 Pascal 网络与分布式应用内核</span><span>→</span></a><a href="zchart.html"><span>Z-Chart · 纯 Object Pascal 图表与脚本图表栈</span><span>→</span></a><a href="gameware.html"><span>zGameWare · 纯 Object Pascal 游戏引擎与多媒体技术栈</span><span>→</span></a><a href="zvision.html"><span>zVision · 纯 Object Pascal 视觉库</span><span>→</span></a><a href="z-mp3.html"><span>Z-MP3 · 纯 Pascal MP3 编解码库</span><span>→</span></a></div>
+      </section>
+    </aside>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>© 2026 老张 · Z Libraries 公开索引站 · 最新内容以各 GitHub 仓库为准</div>
+    <div class="footer-links">
+      <a href="index.html">首页</a>
+      <a href="sitemap.xml">Sitemap</a>
+      <a href="llms.txt">llms.txt</a>
+      <a href="https://github.com/PassByYou888/PassByYou888.github.io" rel="noopener">站点源码</a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
